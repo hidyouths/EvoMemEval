@@ -1,0 +1,2 @@
+{"task_id": "ws_sample_1", "query": "Find a red sweater for women", "products": [{"id": "p1", "title": "Red Wool Sweater", "price": 29.99}], "goal": "select_most_relevant"}
+{"task_id": "ws_sample_2", "query": "Cheap wireless mouse", "products": [{"id": "p2", "title": "USB Wireless Mouse", "price": 12.5}], "goal": "select_most_relevant"}

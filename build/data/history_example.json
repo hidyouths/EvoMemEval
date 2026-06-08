@@ -1,0 +1,14 @@
+{
+    "0": {
+        "history": {
+            "taskDescription": "Move a red block to the blue target.",
+            "history": [
+                {
+                    "observation": "You see a red block at (1,2).",
+                    "inventory": "",
+                    "goalProgress": 0
+                }
+            ]
+        }
+    }
+}

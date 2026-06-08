@@ -1,0 +1,2 @@
+{"task_id": "alf_sample_1", "instruction": "Pick up the red block and place it on the table.", "split": "eval_out_of_distribution"}
+{"task_id": "alf_sample_2", "instruction": "Open the door and go to the kitchen.", "split": "eval_out_of_distribution"}

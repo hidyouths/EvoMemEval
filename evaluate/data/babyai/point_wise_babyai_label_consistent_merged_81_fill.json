@@ -1,0 +1,2631 @@
+{
+  "dataset": "babyai",
+  "source_file": "/data3/caiyishuo/gxy/code/ScienceWorld/outputs_memory_v2/pointwise_v7_babyai_topk3_seed42_n15_second_filter_complete_claude_ds/point_wise_v6_babyai_second_filter_claude_ds_complete.jsonl",
+  "count": 81,
+  "pair_mode": "changed_groups_full",
+  "min_reward_gap": 30.0,
+  "shuffle_pair_order": true,
+  "shuffle_seed": 42,
+  "reward_gap_stats": null,
+  "point_balance": {
+    "enabled": false,
+    "seed": 42,
+    "target_count_per_label": null
+  },
+  "records": [
+    {
+      "task_name": "BabyAI-level36-seed0",
+      "task_idx": 10,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1778730480.147202_102794dc-3ef9-4ead-8d20-2c1f65811246",
+      "question": "put a red box next to a door on your right",
+      "scienceworld_context": {
+        "task_description": "put a red box next to a door on your right",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level24-seed0\nVariation: 0\nTask description: open the purple door\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: BabyAI-level24-seed0 Variation: 0 Task description: open the purple door   Step 1 (step): {\"step\": 0, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 4 (step): {\"step\": 3, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 5 (step): {\"step\": 4, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 6 (step): {\"step\": 5, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 7 (step): {\"step\": 6, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 8 (step): {\"step\": 7, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 9 (step): {\"step\": 8, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 10 (step): {\"step\": 9, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 11 (step): {\"step\": 10, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 12 (step): {\"step\":\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 16603
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "74de61e8-a2eb-405e-a77b-66aae5002309",
+      "question": "go to the red ball",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n':\n1. Parse the task description to identify the target object and its key attribute (e.g., \"grey door\") and any specific modifiers (e.g., \"locked\").  \n2. Map the target description to a known entity in the environment, using the precise identifier (e.g., \"grey locked door 1\") to avoid ambiguity.  \n3. Execute a direct navigation action toward the identified target (e.g., \"go to grey locked door 1\") rather than incremental movements, if the task supports high-level commands.  \n4. Confirm task completion by verifying that the agent has reached the target location (the trajectory shows an immediate success after the navigation action).  \n5. If the environment does not automatically mark completion, explicitly state that the task is finished to satisfy the evaluation criteria.",
+      "reward": 0.5,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.5
+        },
+        {
+          "name": "completion_tokens",
+          "value": 221
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "useful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level28-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 1,
+      "selected_memory_id": "ac41eb96-27ad-46a7-92e4-0618ecc0e194",
+      "question": "BabyAI-level28-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Success Insight: Always verify that the object you are about to pick up matches the task description exactly",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 675
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "4e4dcebe-7f57-42d2-af78-4cea125308e1",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Success Insight: Focus on high-level goal-oriented actions rather than manual movement sequences to improve efficiency.",
+      "reward": 0.9320408163265306,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9320408163265306
+        },
+        {
+          "name": "completion_tokens",
+          "value": 164
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 3,
+      "selected_memory_id": "1558a186-f368-468e-bbd6-fdb3274f92e2",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Cautionary Principle (Similarity: 0.1681, Quality Score: 0.5000) ---\n\n**[Principle]**\nAvoid engaging in repetitive, aimless navigation or state-checking loops when the agent fails to identify or progress toward the specific target object required by the task.\n\n\n**[Structure/Pattern]**\n\n- agent lacks clear navigation strategy\n\n- agent performs repetitive turning actions\n\n- agent repeatedly traverses already opened doors\n\n- repetitive navigation prevents task completion\n\n- agent fails to identify target door\n\n\n**[Cautionary Examples]**\n\nExample 1:\nFacing a navigation failure in BabyAI-level14-seed0, the agent encountered difficulty completing the objective to \"open a door in front of you.\" The agent initiated a series of corrective maneuvers, repeatedly executing \"check valid actions\" to recalibrate its pathing. It systematically toggled and traversed multiple obstacles, including the grey, yellow, red, and blue closed doors. Despite extensive reorientation—utilizing \"turn left,\" \"turn right,\" and \"move forward\" commands—the agent failed to reach the target state, remaining trapped in a loop of traversing previously opened doors. The task concluded without achieving the primary objective, as the agent was unable to isolate the correct door interaction sequence despite exhaustive exploration of the environment's geometry.\n\n--- End of Retrieved Memory ---",
+      "reward": 0.9366326530612245,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9366326530612245
+        },
+        {
+          "name": "completion_tokens",
+          "value": 161
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 1,
+      "selected_memory_id": "akb_1776671425.764436_3808043d-d6b8-493d-a75d-4ff943ac33a1",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level30-seed0\nVariation: 0\nTask description: go to the grey door\n\nPlanning hints:\n- 1. Semantic Parsing: Immediately map the natural language instruction 'go to the grey door' to the environment's object-attribute taxonomy (color: grey, type: door). 2. Goal Prioritization: Identify the target object as a static navigation landmark rather than a manipulatable item, prioritizing pathfinding over interaction. 3. Efficiency Heuristic: Calculate the most direct path to the target coordinates, treating the 'closed' state as a secondary attribute that does not impede the navigation objective.\n- The agent utilized a direct-action approach, bypassing intermediate exploration steps by leveraging high-level navigation primitives. The decision point focused on identifying the specific 'grey door' instance among potential distractors in the environment. Verification was implicit, relying on the environment's reward signal to confirm that the navigation target was correctly identified and reached in a single, high-confidence step.\n\nExperience hints:\n- The primary lesson is that for navigation-based tasks, minimizing the number of steps is critical to maximizing the reward function. By directly targeting the specific object attribute (grey) and type (door), the agent avoids unnecessary state transitions. Error avoidance was achieved by maintaining a strict focus on the target object's unique identifier, preventing the agent from being distracted by other colored objects or non-target doors in the vicinity.\n- 1. Attribute-First Identification: Always decompose the target object into its constituent attributes (color, state, type) before initiating movement. 2. Direct Pathing: When the target is identifiable, prioritize direct navigation actions over exploratory behavior to minimize cumulative penalty. 3. Reward-Driven Validation: Use the reward signal as a confirmation of successful object identification; if the reward does not increase, immediately re-evaluate the object's attributes against the environment's current state. 4. State-Agnostic Navigation: Treat object states (e.g., 'closed') as metadata rather than obstacles unless the task explicitly requires interaction with that state.",
+      "reward": 0.9926530612244898,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9926530612244898
+        },
+        {
+          "name": "completion_tokens",
+          "value": 37
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level35-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 3,
+      "selected_memory_id": "728fd177-7d38-4052-960b-6ae313f697b3",
+      "question": "BabyAI-level35-seed0",
+      "scienceworld_context": {
+        "task_description": "open the blue door",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Failure Insight: Do not repeatedly output meta-commentary or \"the task is completed\" without executing the task's core step.",
+      "reward": 0.97,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.97
+        },
+        {
+          "name": "completion_tokens",
+          "value": 28
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level36-seed0",
+      "task_idx": 10,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 2,
+      "selected_memory_id": "c7344512-238b-4561-92f3-bea83bd92a91",
+      "question": "BabyAI-level36-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Cautionary Principle (Similarity: 0.1620, Quality Score: 0.5000) ---\n\n**[Principle]**\nAvoid entering a loop of repetitive status reporting when a target object is not immediately visible; instead, explore the environment to uncover hidden areas or objects.\n\n\n**[Structure/Pattern]**\n\n- agent fails_to_locate target object\n\n- agent enters repetitive reporting loop\n\n- agent ignores environment exploration\n\n- task results_in failure\n\n\n**[Cautionary Examples]**\n\nExample 1:\nFacing a task execution failure in BabyAI-level12-seed0, the agent encountered a critical discrepancy where the objective \"open the green door\" could not be fulfilled due to the object's absence from the environment. Repeated execution of the \"check valid actions\" command confirmed that only red and yellow closed doors were present. After verifying the environment state, the agent pivoted to an exploratory navigation strategy, utilizing \"toggle\" and \"go through\" actions to traverse the available red, yellow, grey, and blue doors. Despite successfully interacting with various objects, including the \"red key 1\" and \"blue ball 1,\" the agent remained unable to complete the primary objective, ultimately concluding that the target green door was not present in the generated level.\n\n--- End of Retrieved Memory ---",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 89
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 1,
+      "selected_memory_id": "431cd981-5920-456b-87c3-8953d98f97aa",
+      "question": "BabyAI-level1-seed0",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Success Insight: Use the environment's high-level actions (like \"go to red ball 1\") when available to directly navigate to the target",
+      "reward": 0.8875,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.8875
+        },
+        {
+          "name": "completion_tokens",
+          "value": 8
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level20-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "74de61e8-a2eb-405e-a77b-66aae5002309",
+      "question": "BabyAI-level20-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the green key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n':\n1. Parse the task description to identify the target object and its key attribute (e.g., \"grey door\") and any specific modifiers (e.g., \"locked\").  \n2. Map the target description to a known entity in the environment, using the precise identifier (e.g., \"grey locked door 1\") to avoid ambiguity.  \n3. Execute a direct navigation action toward the identified target (e.g., \"go to grey locked door 1\") rather than incremental movements, if the task supports high-level commands.  \n4. Confirm task completion by verifying that the agent has reached the target location (the trajectory shows an immediate success after the navigation action).  \n5. If the environment does not automatically mark completion, explicitly state that the task is finished to satisfy the evaluation criteria.",
+      "reward": 0.8714285714285714,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.8714285714285714
+        },
+        {
+          "name": "completion_tokens",
+          "value": 14
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "74de61e8-a2eb-405e-a77b-66aae5002309",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n':\n1. Parse the task description to identify the target object and its key attribute (e.g., \"grey door\") and any specific modifiers (e.g., \"locked\").  \n2. Map the target description to a known entity in the environment, using the precise identifier (e.g., \"grey locked door 1\") to avoid ambiguity.  \n3. Execute a direct navigation action toward the identified target (e.g., \"go to grey locked door 1\") rather than incremental movements, if the task supports high-level commands.  \n4. Confirm task completion by verifying that the agent has reached the target location (the trajectory shows an immediate success after the navigation action).  \n5. If the environment does not automatically mark completion, explicitly state that the task is finished to satisfy the evaluation criteria.",
+      "reward": 0.971530612244898,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.971530612244898
+        },
+        {
+          "name": "completion_tokens",
+          "value": 65
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level23-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 1,
+      "selected_memory_id": "akb_1778729940.076631_c5a8f299-da06-4c92-9f68-09a7f31141fd",
+      "question": "put the yellow box next to the green ball",
+      "scienceworld_context": {
+        "task_description": "put the yellow box next to the green ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: BabyAI-level2-seed0 Variation: 0 Task description: go to the red ball   Step 1 (step): {\"step\": 0, \"action\": \"go to red ball 1\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 2 (step): {\"step\": 1, \"action\": \"The task has been completed successfully. I navigated to the red ball 1 using the `go to red ball 1` action, and the observation confirms that the red ball is now right in front of me, 1 step away.\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 3 (step): {\"step\": 2, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 4 (step): {\"step\": 3, \"action\": \"I see the task has been completed - I've successfully navigated to the red ball 1. The observation confirms that the red ball is right in front of me, 1 step away.\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 5 (step): {\"step\": 4, \"action\": \"I understand. The task has been completed - I've successfully navigated to the red ball 1. The red ball is now right in front of me, 1 step away, which fulfills the goal of \\\"go to the red ball.\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 6 (step): {\"step\": 5, \"action\": \"I understand. The task has already been completed succ\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 12672
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "shortcut_navigate_to_target_through_doors",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: navigate_to_target_through_doors\nA systematic approach to reaching a target object by identifying and traversing through closed doors in a multi-room environment.",
+      "reward": 0.9283673469387755,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9283673469387755
+        },
+        {
+          "name": "completion_tokens",
+          "value": 166
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "useful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level16-seed0",
+      "task_idx": 7,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "tip_1",
+      "question": "BabyAI-level16-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Leverage high-level semantic commands like \"go to\" to bypass complex pathfinding steps when the target is visible.",
+      "reward": 0.98625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.98625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 25
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 2,
+      "selected_memory_id": "99a742bf-84fc-4817-91e4-7ee55266fc3b",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.1687, Quality Score: 0.5000) ---\n\n**[Principle]**\nTo successfully complete navigation tasks in constrained environments, prioritize identifying and moving directly toward the target object specified in the instructions.\n\n\n**[Structure/Pattern]**\n\n- agent receives navigation task\n\n- agent identifies target object\n\n- agent executes movement toward target\n\n- agent achieves task completion\n\n\n**[Successful Examples]**\n\nExample 1:\nFacing a task execution challenge in the BabyAI-level10-seed0 environment, the agent was tasked with navigating to a grey locked door. By executing the action \"go to grey locked door 1\" at step 0, the agent successfully navigated the environment. This corrective action resulted in a final performance score of 0.9897959183673469, confirming the successful completion of the objective.\n\n--- End of Retrieved Memory ---",
+      "reward": 0.926530612244898,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.926530612244898
+        },
+        {
+          "name": "completion_tokens",
+          "value": 184
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "useful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "tip_16",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the purple ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Avoid self-diagnosis loops: if an error persists, stop and reassess the environment state instead of continuing to comment.",
+      "reward": 0.915625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.915625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 61
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 2,
+      "selected_memory_id": "tip_26",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the purple ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Do not use high-level composite commands like \"go to X\" or \"the task is completed\" unless the environment explicitly supports them; stick to primitive actions (turn, move, pickup, toggle).",
+      "reward": 0.95625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.95625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 30
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level3-seed0",
+      "task_idx": 12,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 1,
+      "selected_memory_id": "30971d1b-3837-4433-84bb-b018f8a293bb",
+      "question": "go to the red ball",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n- **Start:** `check valid actions` to see surroundings and inventory.\n- **Immediate pickup:** If target is adjacent (e.g., 1 step away), simply `pick up [target]` then `done`.\n- **Avoid invalid syntax:** Use exact action strings; no extra words or numbers (e.g., `pick up purple box`, not `pick up purple box 1`).\n- **After any action:** Re-check valid actions to update state.\n- **Navigation:** Turn left/right, move forward stepwise; if `go to [target]` appears, use it.\n- **Keys & doors:** Pick up reachable key; for locked door, `toggle and go through [door]` only if you have its key.\n- **Final step:** Once adjacent to target, `pick up [target]` then `done`.\n- **Pitfall:** Never attempt pickup with invalid syntax; always copy exact item name from valid actions.\n</cheatsheet>",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 165
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level16-seed0",
+      "task_idx": 7,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "3453a005-7bdf-4eb6-96bd-51f87d25cbbb",
+      "question": "BabyAI-level16-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level6-seed0\nVariation: 0\nTask description: go to the grey key\n\nWorkflow: 1. Explore the environment by moving forward and turning to identify landmarks and obstacles. 2. Periodically check valid actions to assess available paths and interactable objects. 3. Navigate toward intermediate objects or doors as required to clear the path. 4. When encountering a closed door, toggle the door to open it and proceed through. 5. Repeat the process of navigating, checking valid actions, and opening doors until the target object is reached. 6. Once the path is clear, navigate directly to the target object to complete the task.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 122
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "useful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "87fdec80-7b40-427c-a7e5-cf1232e59243",
+      "question": "go to the red ball",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nWorkflow: Parse the task description to identify the target object and its location. Observe the environment to determine current position relative to the target. If the target is not directly reachable, execute navigation actions (e.g., turn, move forward) towards the target. Repeat observation and movement until the target is reported as directly in front and within one step. Then perform a valid action (e.g., 'move forward') to finalize arrival. Confirm task completion only after the environment indicates success via a reward signal, avoiding narrative-only acknowledgments.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 3774
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 3,
+      "selected_memory_id": "f829c7e6-de9c-4963-add0-26ede7196c4b",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n<cheatsheet>\n### Strategic Navigation & Goal Alignment\n\nAvoid \"action drift\" by maintaining a strict hierarchy of objectives. When the environment presents multiple interactive objects, prioritize only those required for the immediate next step.\n\n**1. Heuristics for Goal-Oriented Navigation**\n*   **Objective Filtering:** Before interacting, verify if the object is necessary for the current sub-goal. Ignore irrelevant objects (e.g., wrong-colored doors) to prevent \"distraction loops.\"\n*   **Progress Tracking:** If an action fails twice, assume the current path or object is incorrect. Re-scan the environment for the actual target.\n*   **Spatial Anchoring:** Maintain a mental map of the target location. If navigation leads away from the target, reset the path rather than circling.\n\n**2. Pitfalls**\n*   **Object Fixation:** Repeatedly interacting with the wrong target (e.g., blue door) because it is nearby, ignoring the actual goal (e.g., green door).\n*   **Action Inertia:** Continuing to move or turn when the target is not in the immediate line of sight.\n\n**3. Micro-Template**\n*   **When** stuck in a loop: **First** pause, **then** re-identify the primary goal, **then** discard the current interaction path if it does not directly advance the goal.\n</cheatsheet>",
+      "reward": 0.9586734693877551,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9586734693877551
+        },
+        {
+          "name": "completion_tokens",
+          "value": 122
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "90e657d5-1005-448f-a168-6ef5b11779a0",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nWorkflow: 1. Identify the target object specified in the task description. 2. Execute a navigation action directed toward the identified target object. 3. Terminate the process upon reaching the target or achieving the task objective.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 232
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 3,
+      "selected_memory_id": "64adda6c-bc32-412f-b710-604b2f532c82",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the purple ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level30-seed0\nVariation: 0\nTask description: go to the grey door\n\nWorkflow: Identify the target object from the task description. Execute the 'go to' action to approach the target. Upon reaching the target, execute the 'the task is completed' action to signal task completion.",
+      "reward": 0.9125,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9125
+        },
+        {
+          "name": "completion_tokens",
+          "value": 77
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level35-seed0",
+      "task_idx": 3,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 1,
+      "selected_memory_id": "99a742bf-84fc-4817-91e4-7ee55266fc3b",
+      "question": "BabyAI-level35-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.1762, Quality Score: 0.5000) ---\n\n**[Principle]**\nTo successfully complete navigation tasks in constrained environments, prioritize identifying and moving directly toward the target object specified in the instructions.\n\n\n**[Structure/Pattern]**\n\n- agent receives navigation task\n\n- agent identifies target object\n\n- agent executes movement toward target\n\n- agent achieves task completion\n\n\n**[Successful Examples]**\n\nExample 1:\nFacing a task execution challenge in the BabyAI-level10-seed0 environment, the agent was tasked with navigating to a grey locked door. By executing the action \"go to grey locked door 1\" at step 0, the agent successfully navigated the environment. This corrective action resulted in a final performance score of 0.9897959183673469, confirming the successful completion of the objective.\n\n--- End of Retrieved Memory ---",
+      "reward": 0.97,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.97
+        },
+        {
+          "name": "completion_tokens",
+          "value": 22
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 3,
+      "selected_memory_id": "bc9bf2fe-eb8f-4dc1-8295-2f64ae86c4d3",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the purple ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Cautionary Principle (Similarity: 0.1273, Quality Score: 0.5000) ---\n\n**[Principle]**\nWhen executing a multi-step task, do not prematurely declare the task completed without first verifying that all specified sub-objectives have been satisfied; otherwise the agent will cease productive behavior and fail.\n\n\n**[Structure/Pattern]**\n\n- agent declares task is completed\n\n- task is not actually completed\n\n- agent continues random actions\n\n- failure results from premature completion claim\n\n\n**[Cautionary Examples]**\n\nExample 1:\nFacing premature task completion signaling at step 42 followed by unnecessary actions, the agent in BabyAI-level39-seed0 completed the objective (put red box next to grey door, open purple door, pick up key, go to yellow box) but then continued executing 8 extraneous steps—including \"turn left\", \"turn right\", \"check valid actions\"—until step 49. Despite using key actions like \"toggle and go through blue closed door 1\" and \"go to grey key 1\", the agent failed to halt after the \"the task is completed\" action. No corrective intervention occurred; the log ends with the agent still moving. This indicates a termination-condition logic error, with score and reward remaining zero throughout.\n\n--- End of Retrieved Memory ---",
+      "reward": 0.9125,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9125
+        },
+        {
+          "name": "completion_tokens",
+          "value": 71
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 3,
+      "selected_memory_id": "1558a186-f368-468e-bbd6-fdb3274f92e2",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Cautionary Principle (Similarity: 0.1681, Quality Score: 0.5000) ---\n\n**[Principle]**\nAvoid engaging in repetitive, aimless navigation or state-checking loops when the agent fails to identify or progress toward the specific target object required by the task.\n\n\n**[Structure/Pattern]**\n\n- agent lacks clear navigation strategy\n\n- agent performs repetitive turning actions\n\n- agent repeatedly traverses already opened doors\n\n- repetitive navigation prevents task completion\n\n- agent fails to identify target door\n\n\n**[Cautionary Examples]**\n\nExample 1:\nFacing a navigation failure in BabyAI-level14-seed0, the agent encountered difficulty completing the objective to \"open a door in front of you.\" The agent initiated a series of corrective maneuvers, repeatedly executing \"check valid actions\" to recalibrate its pathing. It systematically toggled and traversed multiple obstacles, including the grey, yellow, red, and blue closed doors. Despite extensive reorientation—utilizing \"turn left,\" \"turn right,\" and \"move forward\" commands—the agent failed to reach the target state, remaining trapped in a loop of traversing previously opened doors. The task concluded without achieving the primary objective, as the agent was unable to isolate the correct door interaction sequence despite exhaustive exploration of the environment's geometry.\n\n--- End of Retrieved Memory ---",
+      "reward": 0.9954081632653061,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9954081632653061
+        },
+        {
+          "name": "completion_tokens",
+          "value": 333
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level29-seed0",
+      "task_idx": 13,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 1,
+      "selected_memory_id": "daf0617a-806c-4fa1-ba37-5f7bc278dd29",
+      "question": "pick up the ball",
+      "scienceworld_context": {
+        "task_description": "pick up the ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n- **Start:** `check valid actions` to see surroundings, inventory, and allowed commands.\n- **For “put X next to Y” tasks:**\n  1. If X not held, navigate to X and `pick up [X]`.\n  2. Then navigate to Y using `go to [Y]` if available, else stepwise (`turn left/right` + `move forward`).\n  3. Once adjacent to Y, `drop` to place X.\n- **Avoid invalid actions:** Never use natural language (e.g., \"the task is completed\"). Only exact action strings from the valid actions list.\n- **Don’t drop prematurely:** Keep holding X until you are exactly adjacent to Y. Repeated `drop` or unnecessary `turn`/`move` wastes steps.\n- **After each action:** Re‑run `check valid actions` to update state.\n- **Pitfall:** Using `move forward` into a wall or `turn` without a clear direction; always check valid actions first.\n</cheatsheet>",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 25836
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "87fdec80-7b40-427c-a7e5-cf1232e59243",
+      "question": "BabyAI-level1-seed0",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nWorkflow: Parse the task description to identify the target object and its location. Observe the environment to determine current position relative to the target. If the target is not directly reachable, execute navigation actions (e.g., turn, move forward) towards the target. Repeat observation and movement until the target is reported as directly in front and within one step. Then perform a valid action (e.g., 'move forward') to finalize arrival. Confirm task completion only after the environment indicates success via a reward signal, avoiding narrative-only acknowledgments.",
+      "reward": 0.8875,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.8875
+        },
+        {
+          "name": "completion_tokens",
+          "value": 8
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "90e657d5-1005-448f-a168-6ef5b11779a0",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nWorkflow: 1. Identify the target object specified in the task description. 2. Execute a navigation action directed toward the identified target object. 3. Terminate the process upon reaching the target or achieving the task objective.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 6550
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 2,
+      "selected_memory_id": "1adc7cbc-b75a-439f-bcab-ed13b93f0e62",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n### Goal-Oriented Navigation & Execution\n\nWhen navigating to a specific target in a grid-based environment, prioritize direct pathing and immediate state verification to ensure efficiency.\n\n**1. Execution Heuristics**\n*   **Direct Pathing:** Upon identifying the target, prioritize the shortest path. Avoid unnecessary exploration once the objective is in the field of view.\n*   **Initial Assessment:** Before moving, confirm the target's identity and accessibility. If the target is ambiguous, perform a brief scan before committing to a path.\n*   **State-Change Verification:** After each movement or interaction, verify the agent's position relative to the target. If the distance does not decrease, re-evaluate the path.\n\n**2. Pitfalls**\n*   **Over-Exploration:** Continuing to search for a target that is already identified.\n*   **Path Blindness:** Failing to adjust the trajectory when obstacles appear, leading to repetitive bumping.\n\n**3. Micro-Template**\n*   **When** identifying a target: **First** lock the target coordinate, **then** execute the direct path, **then** verify proximity.\n*   **When** encountering an obstacle: **First** pause, **then** re-calculate the path around the obstruction, **then** resume movement.\n*   **When** target is reached: **First** execute the final interaction, **then** confirm task completion, **then** terminate.\n</cheatsheet>",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 353
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level40-seed0",
+      "task_idx": 5,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "87fdec80-7b40-427c-a7e5-cf1232e59243",
+      "question": "put the red box next to a grey door and open a purple door and pick up a key and go to the yellow box",
+      "scienceworld_context": {
+        "task_description": "put the red box next to a grey door and open a purple door and pick up a key and go to the yellow box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nWorkflow: Parse the task description to identify the target object and its location. Observe the environment to determine current position relative to the target. If the target is not directly reachable, execute navigation actions (e.g., turn, move forward) towards the target. Repeat observation and movement until the target is reported as directly in front and within one step. Then perform a valid action (e.g., 'move forward') to finalize arrival. Confirm task completion only after the environment indicates success via a reward signal, avoiding narrative-only acknowledgments.",
+      "reward": 0.5,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.5
+        },
+        {
+          "name": "completion_tokens",
+          "value": 9018
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "tip_1",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Leverage high-level semantic commands like \"go to\" to bypass complex pathfinding steps when the target is visible.",
+      "reward": 0.9568367346938775,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9568367346938775
+        },
+        {
+          "name": "completion_tokens",
+          "value": 102
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 1,
+      "selected_memory_id": "62cce276-1914-4591-a5c5-1597f48bf902",
+      "question": "go to the red ball",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n- **Start:** `check valid actions` to see surroundings and inventory.\n- **Immediate pickup:** If target (e.g., yellow box) is adjacent, simply `pick up [target]` then `done`.\n- **Avoid invalid syntax:** Use exact action strings; do not add extra words (e.g., `pick up yellow box`, not `pick up yellow box 1`).\n- **Re-check after each action:** After every move or door operation, always `check valid actions`.\n- **Keys & doors:** Reachable key? `pick up [key]`. Blocked by locked door? Use `toggle and go through [door]` if you have its key.\n- **Navigation:** If target not adjacent, use `turn left/right` and `move forward` stepwise; leverage `go to [target]` if it appears in valid actions.\n- **Final step:** Once adjacent to target, `pick up [target]` then `done`.\n</cheatsheet>",
+      "reward": 0.5,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.5
+        },
+        {
+          "name": "completion_tokens",
+          "value": 167
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "useful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "tip_1",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Leverage high-level semantic commands like \"go to\" to bypass complex pathfinding steps when the target is visible.",
+      "reward": 0.9954081632653061,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9954081632653061
+        },
+        {
+          "name": "completion_tokens",
+          "value": 278
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 1,
+      "selected_memory_id": "f81d8138-5f8a-4a72-a98d-53631ce290be",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n### Sequential Navigation & Obstacle Clearance\n\nWhen navigating multi-stage environments (e.g., BabyAI levels), prioritize path clearing over blind movement.\n\n**1. Execution Heuristics**\n*   **Orientation First:** If the path is unclear, perform systematic rotations to map the immediate vicinity before moving.\n*   **Obstacle Sequencing:** Treat doors/barriers as state-gates. If blocked, prioritize toggling the nearest interaction point rather than searching for alternative routes.\n*   **Persistence vs. Recalibration:** If progress stalls, rotate to re-scan. Avoid \"spinning\" loops by limiting rotation attempts before re-evaluating the path.\n\n**2. Pitfalls**\n*   **Over-Rotation:** Spending excessive steps scanning when the target is behind a reachable obstacle.\n*   **Path Blindness:** Ignoring interaction points (doors) that unlock the next sector.\n\n**3. Micro-Template**\n*   **When** blocked by an obstacle: **First** identify the interaction point (e.g., door), **then** toggle it, **then** verify the path is clear.\n*   **When** disoriented: **First** perform a 360-degree scan, **then** identify the nearest landmark/door, **then** move toward it to reset the coordinate frame.\n*   **When** a path is clear: **First** move to the next sector, **then** re-scan for the final target.\n</cheatsheet>",
+      "reward": 0.9531632653061225,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9531632653061225
+        },
+        {
+          "name": "completion_tokens",
+          "value": 104
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 3,
+      "selected_memory_id": "b777584b-1f81-4e1a-86a5-7b4f488a64a2",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n':\n1. Identify the target object and its specific attributes (color and type) from the task description.\n2. Scan the immediate environment to locate the object matching the target description.\n3. Determine the most direct path to the target while avoiding obstacles or unnecessary detours.\n4. Execute the navigation command to move toward the identified object.\n5. Confirm arrival at the target location to successfully complete the task.",
+      "reward": 0.9797959183673469,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9797959183673469
+        },
+        {
+          "name": "completion_tokens",
+          "value": 58
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "ff588124-f031-4831-ab5b-c573dba6907a",
+      "question": "BabyAI-level1-seed0",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level19-seed0\nVariation: 0\nTask description: pick up the grey key\n\nWorkflow: Identify the target object. Navigate towards it by moving forward repeatedly until close. Verify available actions (e.g., check valid actions). Execute pickup action on the target object. Confirm task completion.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 689
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level20-seed0",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 3,
+      "selected_memory_id": "90b10852-1f12-445f-b021-a55363da7904",
+      "question": "pick up the green key",
+      "scienceworld_context": {
+        "task_description": "pick up the green key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n<cheatsheet>\n- **Start:** Always `check valid actions` to see surroundings, inventory, and target distance.\n- **Adjacent target?** If target (e.g., yellow box) is reachable, simply `pick up [target]` then `done`.\n- **Avoid invalid syntax:** Use exact action strings; no extra words.\n- **Navigation loop:** If target not adjacent, use `turn left/right` and `move forward` stepwise, or `go to [target]` if listed.\n- **Keys & doors:** Pick up reachable keys. For locked doors, use `toggle and go through [door]` only if you hold its key.\n- **Re-check after each action:** After any move or door operation, run `check valid actions` to update state.\n- **\n</cheatsheet>",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 258
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1776669572.357735_b0e210dd-2a07-49d1-8f72-ac68bdf48dc8",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level30-seed0\nVariation: 0\nTask description: go to the grey door\n\nPlanning hints:\n- 1. Semantic Parsing: Immediately map the natural language instruction 'go to the grey door' to the environment's object-attribute taxonomy (color: grey, type: door). 2. Goal Prioritization: Identify the target object as a static navigation landmark rather than a manipulatable item, prioritizing pathfinding over interaction. 3. Efficiency Heuristic: Calculate the most direct path to the target coordinates, treating the 'closed' state as a secondary attribute that does not impede the navigation objective.\n- The agent utilized a direct-action approach, bypassing intermediate exploration steps by leveraging high-level navigation primitives. The decision point focused on identifying the specific 'grey door' instance among potential distractors in the environment. Verification was implicit, relying on the environment's reward signal to confirm that the navigation target was correctly identified and reached in a single, high-confidence step.\n\nExperience hints:\n- The primary lesson is that for navigation-based tasks, minimizing the number of steps is critical to maximizing the reward function. By directly targeting the specific object attribute (grey) and type (door), the agent avoids unnecessary state transitions. Error avoidance was achieved by maintaining a strict focus on the target object's unique identifier, preventing the agent from being distracted by other colored objects or non-target doors in the vicinity.\n- 1. Attribute-First Identification: Always decompose the target object into its constituent attributes (color, state, type) before initiating movement. 2. Direct Pathing: When the target is identifiable, prioritize direct navigation actions over exploratory behavior to minimize cumulative penalty. 3. Reward-Driven Validation: Use the reward signal as a confirmation of successful object identification; if the reward does not increase, immediately re-evaluate the object's attributes against the environment's current state. 4. State-Agnostic Navigation: Treat object states (e.g., 'closed') as metadata rather than obstacles unless the task explicitly requires interaction with that state.",
+      "reward": 0.915625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.915625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 68
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 2,
+      "selected_memory_id": "938c17cf-e0d0-48b8-9a25-388710f37536",
+      "question": "go to the red ball",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n- **Start:** `check valid actions` to see surroundings and inventory.\n- **Immediate pickup:** If target (e.g., yellow box) is adjacent, simply `pick up [target]` then `done`.\n- **Avoid invalid syntax:** Use exact action strings; do not add extra words (e.g., `pick up yellow box`, not `pick up yellow box 1`).\n- **Re-check after each action:** After every move or door operation, always `check valid actions`.\n- **Keys & doors:** Reachable key? `pick up [key]`. Blocked by locked door? Use `toggle and go through [door]` if you have its key.\n- **Navigation:** If target not adjacent, use `turn left/right` and `move forward` stepwise; leverage `go to [target]` if it appears in valid actions.\n- **Final step:** Once adjacent to target, `pick up [target]` then `done`.\n</cheatsheet>",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 149
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level4-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 3,
+      "selected_memory_id": "8577b776-249b-429a-8c49-971496707d59",
+      "question": "BabyAI-level4-seed0",
+      "scienceworld_context": {
+        "task_description": "go to the blue key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n- **Start:** `check valid actions` to see surroundings and inventory.\n- **Immediate pickup:** If target (e.g., yellow box) is adjacent, simply `pick up [target]` then `done`.\n- **Avoid invalid syntax:** Use exact action strings; do not add extra words (e.g., `pick up yellow box`, not `pick up yellow box 1`).\n- **Re-check after each action:** After every move or door operation, always `check valid actions`.\n- **Keys & doors:** Reachable key? `pick up [key]`. Blocked by locked door? Use `toggle and go through [door]` if you have its key.\n- **Navigation:** If target not adjacent, use `turn left/right` and `move forward` stepwise; leverage `go to [target]` if it appears in valid actions.\n- **Final step:** Once adjacent to target, `pick up [target]` then `done`.\n</cheatsheet>",
+      "reward": 0.925,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.925
+        },
+        {
+          "name": "completion_tokens",
+          "value": 6
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level18-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 1,
+      "selected_memory_id": "c8bb24bb-6682-4ee3-9c98-972e0a0f2f7b",
+      "question": "BabyAI-level18-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the yellow key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Cautionary Principle (Similarity: 0.1917, Quality Score: 0.5000) ---\n\n**[Principle]**\nWhen the agent has not actually acquired the target object or reached the goal location, it must not declare the task as completed; instead, it should verify the actual status (e.g., by checking inventory or location) before terminating.\n\n\n**[Structure/Pattern]**\n\n- agent declares task completed\n\n- task completion is false\n\n- agent fails to verify objective\n\n- objective is reach grey key\n\n\n**[Cautionary Examples]**\n\nExample 1:\n[(Compaction failed: Empty LLM response)]\n\n--- End of Retrieved Memory ---",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 201
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level25-seed0",
+      "task_idx": 11,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 3,
+      "selected_memory_id": "ff588124-f031-4831-ab5b-c573dba6907a",
+      "question": "open the door",
+      "scienceworld_context": {
+        "task_description": "open the door",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level19-seed0\nVariation: 0\nTask description: pick up the grey key\n\nWorkflow: Identify the target object. Navigate towards it by moving forward repeatedly until close. Verify available actions (e.g., check valid actions). Execute pickup action on the target object. Confirm task completion.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 11591
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level36-seed0",
+      "task_idx": 10,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "tip_0",
+      "question": "put a red box next to a door on your right",
+      "scienceworld_context": {
+        "task_description": "put a red box next to a door on your right",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: If a high-level command like \"go to red ball 1\" yields partial score, follow up with basic movement actions (e.g., move forward) to reach the target and confirm full completion.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 8900
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "3453a005-7bdf-4eb6-96bd-51f87d25cbbb",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the purple ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level6-seed0\nVariation: 0\nTask description: go to the grey key\n\nWorkflow: 1. Explore the environment by moving forward and turning to identify landmarks and obstacles. 2. Periodically check valid actions to assess available paths and interactable objects. 3. Navigate toward intermediate objects or doors as required to clear the path. 4. When encountering a closed door, toggle the door to open it and proceed through. 5. Repeat the process of navigating, checking valid actions, and opening doors until the target object is reached. 6. Once the path is clear, navigate directly to the target object to complete the task.",
+      "reward": 0.95625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.95625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1461
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level26-seed0",
+      "task_idx": 5,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 2,
+      "selected_memory_id": "ce8768c5-a518-4dd4-b536-dd7b2b34ad93",
+      "question": "BabyAI-level26-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n### Strategic Navigation & Goal Prioritization\n\nAvoid \"action drift\" by maintaining a strict hierarchy of objectives. When faced with multiple interactive objects, prioritize based on the primary goal rather than proximity.\n\n**1. Heuristics for Complex Environments**\n*   **Goal-Oriented Filtering:** Ignore irrelevant objects (e.g., doors/keys not required for the current path) even if they are nearby.\n*   **Path-to-Goal Mapping:** Before interacting, verify if the object is a prerequisite for the primary target. If not, bypass it.\n*   **Progress Tracking:** If an interaction fails twice, re-evaluate the entire path. Do not persist in local loops.\n\n**2. Pitfalls**\n*   **Distraction Bias:** Prioritizing the nearest object over the necessary object.\n*   **Action Inertia:** Continuing to interact with a locked/wrong object because it was the previous focus.\n\n**3. Micro-Template**\n*   **When** encountering multiple objects: **First** identify the primary goal, **then** filter out non-essential interactions, **then** execute only the path-critical sequence.\n*   **When** stuck in a loop: **First** stop all movement, **then** re-scan the environment for the correct target, **then** reset the navigation path toward the actual goal.\n</cheatsheet>",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 576
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level33-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "87fdec80-7b40-427c-a7e5-cf1232e59243",
+      "question": "pick up the ball",
+      "scienceworld_context": {
+        "task_description": "pick up the ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nWorkflow: Parse the task description to identify the target object and its location. Observe the environment to determine current position relative to the target. If the target is not directly reachable, execute navigation actions (e.g., turn, move forward) towards the target. Repeat observation and movement until the target is reported as directly in front and within one step. Then perform a valid action (e.g., 'move forward') to finalize arrival. Confirm task completion only after the environment indicates success via a reward signal, avoiding narrative-only acknowledgments.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1586
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 2,
+      "selected_memory_id": "akb_1776671425.764424_ad1477a7-5815-455c-a647-df3e998e42f3",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n\nPlanning hints:\n- 1. Goal Decomposition: The agent immediately parses the natural language instruction 'go to a grey door' into a specific target object (grey door) and a navigational intent (go to). 2. Spatial Mapping: The agent identifies the target's attributes (color: grey, type: door) and cross-references these with the current environmental state to prioritize the most direct path. 3. Decision Criteria: The agent selects the 'go to' action as the primary tool, prioritizing high-confidence navigation over exploratory movement when the target is identifiable within the immediate or reachable environment.\n- 1. Direct Targeting: The agent employs a 'direct-to-target' execution strategy, bypassing unnecessary exploration when the target object is already within the agent's perceptual field. 2. Verification Loop: The agent continuously monitors the reward signal (0.9897) to confirm that the chosen action aligns with the objective. 3. Fallback Logic: If the target were not immediately visible, the strategy would shift to a systematic grid-search pattern; however, since the target was identified, the agent maintains a singular focus on the 'go to' primitive to minimize step count and maximize efficiency.\n\nExperience hints:\n- 1. Efficiency through Precision: The successful execution demonstrates that minimizing the number of intermediate steps by directly targeting the object leads to higher reward scores. 2. Attribute-Based Filtering: The agent learned that filtering the environment by specific attributes (color and object type) is the most effective way to resolve ambiguity in multi-object environments. 3. Error Avoidance: By focusing exclusively on the target object, the agent avoids 'distractor' objects that might otherwise lead to inefficient pathing or incorrect navigation.\n- 1. Attribute-First Identification: Always decompose the target instruction into its constituent attributes (color, shape, state) before initiating movement. 2. Minimalist Pathing: Prefer direct, goal-oriented actions over exploratory ones unless the target is not currently observable. 3. Reward-Driven Validation: Use the reward signal as a real-time feedback mechanism to confirm that the chosen action is effectively reducing the distance to the goal. 4. Contextual Awareness: Maintain a constant state-update loop to ensure that if the target's status changes (e.g., a door becoming unlocked), the agent's action plan adapts accordingly.",
+      "reward": 0.9954081632653061,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9954081632653061
+        },
+        {
+          "name": "completion_tokens",
+          "value": 33
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level20-seed0",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 2,
+      "selected_memory_id": "c8bb24bb-6682-4ee3-9c98-972e0a0f2f7b",
+      "question": "pick up the green key",
+      "scienceworld_context": {
+        "task_description": "pick up the green key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Cautionary Principle (Similarity: 0.2666, Quality Score: 0.5000) ---\n\n**[Principle]**\nWhen the agent has not actually acquired the target object or reached the goal location, it must not declare the task as completed; instead, it should verify the actual status (e.g., by checking inventory or location) before terminating.\n\n\n**[Structure/Pattern]**\n\n- agent declares task completed\n\n- task completion is false\n\n- agent fails to verify objective\n\n- objective is reach grey key\n\n\n**[Cautionary Examples]**\n\nExample 1:\n[(Compaction failed: Empty LLM response)]\n\n--- End of Retrieved Memory ---",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 6284
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "3453a005-7bdf-4eb6-96bd-51f87d25cbbb",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level6-seed0\nVariation: 0\nTask description: go to the grey key\n\nWorkflow: 1. Explore the environment by moving forward and turning to identify landmarks and obstacles. 2. Periodically check valid actions to assess available paths and interactable objects. 3. Navigate toward intermediate objects or doors as required to clear the path. 4. When encountering a closed door, toggle the door to open it and proceed through. 5. Repeat the process of navigating, checking valid actions, and opening doors until the target object is reached. 6. Once the path is clear, navigate directly to the target object to complete the task.",
+      "reward": 0.9733673469387755,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9733673469387755
+        },
+        {
+          "name": "completion_tokens",
+          "value": 87
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level32-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 2,
+      "selected_memory_id": "tip_26",
+      "question": "BabyAI-level32-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Do not use high-level composite commands like \"go to X\" or \"the task is completed\" unless the environment explicitly supports them; stick to primitive actions (turn, move, pickup, toggle).",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 697
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 1,
+      "selected_memory_id": "f81d8138-5f8a-4a72-a98d-53631ce290be",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n### Sequential Navigation & Obstacle Clearance\n\nWhen navigating multi-stage environments (e.g., BabyAI levels), prioritize path clearing over blind movement.\n\n**1. Execution Heuristics**\n*   **Orientation First:** If the path is unclear, perform systematic rotations to map the immediate vicinity before moving.\n*   **Obstacle Sequencing:** Treat doors/barriers as state-gates. If blocked, prioritize toggling the nearest interaction point rather than searching for alternative routes.\n*   **Persistence vs. Recalibration:** If progress stalls, rotate to re-scan. Avoid \"spinning\" loops by limiting rotation attempts before re-evaluating the path.\n\n**2. Pitfalls**\n*   **Over-Rotation:** Spending excessive steps scanning when the target is behind a reachable obstacle.\n*   **Path Blindness:** Ignoring interaction points (doors) that unlock the next sector.\n\n**3. Micro-Template**\n*   **When** blocked by an obstacle: **First** identify the interaction point (e.g., door), **then** toggle it, **then** verify the path is clear.\n*   **When** disoriented: **First** perform a 360-degree scan, **then** identify the nearest landmark/door, **then** move toward it to reset the coordinate frame.\n*   **When** a path is clear: **First** move to the next sector, **then** re-scan for the final target.\n</cheatsheet>",
+      "reward": 0.9954081632653061,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9954081632653061
+        },
+        {
+          "name": "completion_tokens",
+          "value": 349
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level32-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 3,
+      "selected_memory_id": "57d2f55e-6993-493f-bbc0-8786b6bada9f",
+      "question": "BabyAI-level32-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level24-seed0\nVariation: 0\nTask description: open the purple door\n\nWorkflow: Check valid actions. Perform orientation adjustments by turning left and right. Move forward. Toggle and go through a closed door. Navigate to a colored object.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 536
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level28-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 2,
+      "selected_memory_id": "tip_26",
+      "question": "BabyAI-level28-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Do not use high-level composite commands like \"go to X\" or \"the task is completed\" unless the environment explicitly supports them; stick to primitive actions (turn, move, pickup, toggle).",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 259
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "shortcut_navigate_to_target_through_doors",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: navigate_to_target_through_doors\nA systematic approach to reaching a target object by identifying and traversing through closed doors in a multi-room environment.",
+      "reward": 0.940625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.940625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 56
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level36-seed0",
+      "task_idx": 10,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 2,
+      "selected_memory_id": "tip_5",
+      "question": "BabyAI-level36-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Use \"check valid actions\" frequently to maintain an updated understanding of reachable objects and doors in complex, multi-room layouts.",
+      "reward": 0.5,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.5
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1420
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "tip_1",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the purple ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Leverage high-level semantic commands like \"go to\" to bypass complex pathfinding steps when the target is visible.",
+      "reward": 0.95625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.95625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 435
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1776671425.764413_3d13131f-98b6-42f6-a413-aafdc3c5c683",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n\nPlanning hints:\n- 1. Goal Decomposition: The agent immediately identifies the core objective ('go to a grey door') and maps it to the available environmental affordances. 2. Spatial Prioritization: The agent prioritizes scanning the immediate grid for objects matching the 'grey' and 'door' attributes. 3. Direct Pathing: The agent selects the most efficient navigation path to the target, bypassing irrelevant objects to minimize step count and maximize the reward function.\n- The agent employs a 'Direct Intent' strategy, where the action is mapped directly to the target object identified in the environment. The decision-making process relies on immediate visual recognition of the target's properties (color and type). If the target is not immediately visible, the strategy shifts to a systematic grid-search pattern, ensuring all sectors are covered until the target is localized. Verification is implicit, relying on the environment's feedback loop to confirm the proximity to the target.\n\nExperience hints:\n- The primary lesson is that in constrained environments like BabyAI, minimizing path complexity is the most effective way to maintain high reward scores. The agent learned that identifying the specific object properties (grey + door) early prevents 'wandering' behavior. Error avoidance is achieved by strictly adhering to the target description, ignoring distractor objects that do not match the color or type criteria, which prevents unnecessary state changes.\n- 1. Property-First Identification: Always filter the environment by specific attributes (color, shape, state) before initiating movement. 2. Efficiency Constraint: Prioritize the shortest path to the target to reduce the risk of environmental interference or state decay. 3. Verification Loop: Treat every movement as a data-gathering step; if the target is not reached, re-evaluate the environment to confirm the target's location hasn't changed. 4. Goal Alignment: Ensure every action taken is a direct subset of the primary objective to maintain maximum reward efficiency.",
+      "reward": 0.9559183673469388,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9559183673469388
+        },
+        {
+          "name": "completion_tokens",
+          "value": 130
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level16-seed0",
+      "task_idx": 7,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 2,
+      "selected_memory_id": "tip_5",
+      "question": "BabyAI-level16-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Use \"check valid actions\" frequently to maintain an updated understanding of reachable objects and doors in complex, multi-room layouts.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 314
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level28-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 3,
+      "selected_memory_id": "64adda6c-bc32-412f-b710-604b2f532c82",
+      "question": "BabyAI-level28-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level30-seed0\nVariation: 0\nTask description: go to the grey door\n\nWorkflow: Identify the target object from the task description. Execute the 'go to' action to approach the target. Upon reaching the target, execute the 'the task is completed' action to signal task completion.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 167
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level16-seed0",
+      "task_idx": 7,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "90e657d5-1005-448f-a168-6ef5b11779a0",
+      "question": "BabyAI-level16-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nWorkflow: 1. Identify the target object specified in the task description. 2. Execute a navigation action directed toward the identified target object. 3. Terminate the process upon reaching the target or achieving the task objective.",
+      "reward": 0.98625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.98625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 16
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 1,
+      "selected_memory_id": "1951d2fd-ed50-4f7e-8592-551011053f4c",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: BabyAI-level6-seed0\nVariation: 0\nTask description: go to the grey key\n':\nTo successfully navigate the environment and reach the target object in BabyAI-level6, follow these steps:\n\n1. **Assess the environment:** Periodically check valid actions to identify the locations of doors and the target object relative to your current position.\n2. **Navigate to the first barrier:** Move toward the nearest closed door that obstructs the path to the target.\n3. **Clear the path:** Toggle the closed door to open it and move through the doorway to enter the next room.\n4. **Repeat navigation and entry:** Continue identifying and passing through subsequent closed doors that block the path to the target.\n5. **Finalize the approach:** Once all obstructing doors are cleared, move directly to the target object to complete the task.",
+      "reward": 0.9357142857142857,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9357142857142857
+        },
+        {
+          "name": "completion_tokens",
+          "value": 294
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level20-seed0",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 2,
+      "selected_memory_id": "akb_1778732387.648716_b139dcf8-669e-4ab1-8dcb-b6f00436c621",
+      "question": "pick up the green key",
+      "scienceworld_context": {
+        "task_description": "pick up the green key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level2-seed0\nVariation: 0\nTask description: go to the red ball\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: BabyAI-level2-seed0 Variation: 0 Task description: go to the red ball   Step 1 (step): {\"step\": 0, \"action\": \"go to red ball 1\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 2 (step): {\"step\": 1, \"action\": \"The task has been completed successfully. I navigated to the red ball 1 using the `go to red ball 1` action, and the observation confirms that the red ball is now right in front of me, 1 step away.\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 3 (step): {\"step\": 2, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 4 (step): {\"step\": 3, \"action\": \"I see the task has been completed - I've successfully navigated to the red ball 1. The observation confirms that the red ball is right in front of me, 1 step away.\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 5 (step): {\"step\": 4, \"action\": \"I understand. The task has been completed - I've successfully navigated to the red ball 1. The red ball is now right in front of me, 1 step away, which fulfills the goal of \\\"go to the red ball.\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 6 (step): {\"step\": 5, \"action\": \"I understand. The task has already been completed succ\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 281
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level18-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 2,
+      "selected_memory_id": "tip_26",
+      "question": "BabyAI-level18-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the yellow key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Do not use high-level composite commands like \"go to X\" or \"the task is completed\" unless the environment explicitly supports them; stick to primitive actions (turn, move, pickup, toggle).",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 169
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 2,
+      "selected_memory_id": "akb_1778726412.853914_5fa8afe0-5475-4725-ad17-cd7632cbc5f8",
+      "question": "go to the red ball",
+      "scienceworld_context": {
+        "task_description": "go to the red ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level12-seed0\nVariation: 0\nTask description: open the green door\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: BabyAI-level12-seed0 Variation: 0 Task description: open the green door   Step 1 (step): {\"step\": 0, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 3 (step): {\"step\": 2, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 4 (step): {\"step\": 3, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 5 (step): {\"step\": 4, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 6 (step): {\"step\": 5, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 7 (step): {\"step\": 6, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 8 (step): {\"step\": 7, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 9 (step): {\"step\": 8, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 10 (step): {\"step\": 9, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 11 (step): {\"step\": 10, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 12 (step\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.5,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.5
+        },
+        {
+          "name": "completion_tokens",
+          "value": 303
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 3,
+      "selected_memory_id": "45a7b49b-1ead-4539-bd03-4612e07c30ae",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the purple ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n- **Start:** `check valid actions` to see surroundings and inventory.\n- **Immediate pickup:** If target (e.g., yellow box) is adjacent, simply `pick up [target]` then `done`.\n- **Avoid invalid syntax:** Use exact action strings; do not add extra words (e.g., `pick up yellow box`, not `pick up yellow box 1`).\n- **Re-check after each action:** After every move or door operation, always `check valid actions`.\n- **Keys & doors:** Reachable key? `pick up [key]`. Blocked by locked door? Use `toggle and go through [door]` if you have its key.\n- **Navigation:** If target not adjacent, use `turn left/right` and `move forward` stepwise; leverage `go to [target]` if it appears in valid actions.\n- **Final step:** Once adjacent to target, `pick up [target]` then `done`.\n</cheatsheet>",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 496
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level18-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 3,
+      "selected_memory_id": "64adda6c-bc32-412f-b710-604b2f532c82",
+      "question": "BabyAI-level18-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the yellow key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level30-seed0\nVariation: 0\nTask description: go to the grey door\n\nWorkflow: Identify the target object from the task description. Execute the 'go to' action to approach the target. Upon reaching the target, execute the 'the task is completed' action to signal task completion.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 462
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level29-seed0",
+      "task_idx": 13,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "shortcut_navigate_through_colored_doors",
+      "question": "pick up the ball",
+      "scienceworld_context": {
+        "task_description": "pick up the ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: navigate_through_colored_doors\nNavigate through a series of colored closed doors by checking valid actions, toggling each door, and moving forward to reach the target object (e.g., a key).",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 19983
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level35-seed0",
+      "task_idx": 3,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 1,
+      "selected_memory_id": "akb_1776669617.040436_a197d655-6c6b-4e64-a22f-bbebb3c7e0a0",
+      "question": "BabyAI-level35-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n\nPlanning hints:\n- 1. Goal Decomposition: The agent immediately parses the natural language instruction 'go to a grey door' into a specific target object (grey door) and a navigational intent (go to). 2. Spatial Mapping: The agent identifies the target's attributes (color: grey, type: door) and cross-references these with the current environmental state to prioritize the most direct path. 3. Decision Criteria: The agent selects the 'go to' action as the primary tool, prioritizing high-confidence navigation over exploratory movement when the target is identifiable within the immediate or reachable environment.\n- 1. Direct Targeting: The agent employs a 'direct-to-target' execution strategy, bypassing unnecessary exploration when the target object is already within the agent's perceptual field. 2. Verification Loop: The agent continuously monitors the reward signal (0.9897) to confirm that the chosen action aligns with the objective. 3. Fallback Logic: If the target were not immediately visible, the strategy would shift to a systematic grid-search pattern; however, since the target was identified, the agent maintains a singular focus on the 'go to' primitive to minimize step count and maximize efficiency.\n\nExperience hints:\n- 1. Efficiency through Precision: The successful execution demonstrates that minimizing the number of intermediate steps by directly targeting the object leads to higher reward scores. 2. Attribute-Based Filtering: The agent learned that filtering the environment by specific attributes (color and object type) is the most effective way to resolve ambiguity in multi-object environments. 3. Error Avoidance: By focusing exclusively on the target object, the agent avoids 'distractor' objects that might otherwise lead to inefficient pathing or incorrect navigation.\n- 1. Attribute-First Identification: Always decompose the target instruction into its constituent attributes (color, shape, state) before initiating movement. 2. Minimalist Pathing: Prefer direct, goal-oriented actions over exploratory ones unless the target is not currently observable. 3. Reward-Driven Validation: Use the reward signal as a real-time feedback mechanism to confirm that the chosen action is effectively reducing the distance to the goal. 4. Contextual Awareness: Maintain a constant state-update loop to ensure that if the target's status changes (e.g., a door becoming unlocked), the agent's action plan adapts accordingly.",
+      "reward": 0.97,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.97
+        },
+        {
+          "name": "completion_tokens",
+          "value": 24
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level16-seed0",
+      "task_idx": 7,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1776670777.186727_a4c57099-7a71-4c9e-bd30-57ccad5cf39a",
+      "question": "BabyAI-level16-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level30-seed0\nVariation: 0\nTask description: go to the grey door\n\nPlanning hints:\n- 1. Semantic Parsing: Immediately map the natural language instruction 'go to the grey door' to the environment's object-attribute taxonomy (color: grey, type: door). 2. Goal Prioritization: Identify the target object as a static navigation landmark rather than a manipulatable item, prioritizing pathfinding over interaction. 3. Efficiency Heuristic: Calculate the most direct path to the target coordinates, treating the 'closed' state as a secondary attribute that does not impede the navigation objective.\n- The agent utilized a direct-action approach, bypassing intermediate exploration steps by leveraging high-level navigation primitives. The decision point focused on identifying the specific 'grey door' instance among potential distractors in the environment. Verification was implicit, relying on the environment's reward signal to confirm that the navigation target was correctly identified and reached in a single, high-confidence step.\n\nExperience hints:\n- The primary lesson is that for navigation-based tasks, minimizing the number of steps is critical to maximizing the reward function. By directly targeting the specific object attribute (grey) and type (door), the agent avoids unnecessary state transitions. Error avoidance was achieved by maintaining a strict focus on the target object's unique identifier, preventing the agent from being distracted by other colored objects or non-target doors in the vicinity.\n- 1. Attribute-First Identification: Always decompose the target object into its constituent attributes (color, state, type) before initiating movement. 2. Direct Pathing: When the target is identifiable, prioritize direct navigation actions over exploratory behavior to minimize cumulative penalty. 3. Reward-Driven Validation: Use the reward signal as a confirmation of successful object identification; if the reward does not increase, immediately re-evaluate the object's attributes against the environment's current state. 4. State-Agnostic Navigation: Treat object states (e.g., 'closed') as metadata rather than obstacles unless the task explicitly requires interaction with that state.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 256
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "neutral",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level5-seed0",
+      "task_idx": 1,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "ff588124-f031-4831-ab5b-c573dba6907a",
+      "question": "go to a green key",
+      "scienceworld_context": {
+        "task_description": "go to a green key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level19-seed0\nVariation: 0\nTask description: pick up the grey key\n\nWorkflow: Identify the target object. Navigate towards it by moving forward repeatedly until close. Verify available actions (e.g., check valid actions). Execute pickup action on the target object. Confirm task completion.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 3128
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level36-seed0",
+      "task_idx": 10,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "3453a005-7bdf-4eb6-96bd-51f87d25cbbb",
+      "question": "BabyAI-level36-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level6-seed0\nVariation: 0\nTask description: go to the grey key\n\nWorkflow: 1. Explore the environment by moving forward and turning to identify landmarks and obstacles. 2. Periodically check valid actions to assess available paths and interactable objects. 3. Navigate toward intermediate objects or doors as required to clear the path. 4. When encountering a closed door, toggle the door to open it and proceed through. 5. Repeat the process of navigating, checking valid actions, and opening doors until the target object is reached. 6. Once the path is clear, navigate directly to the target object to complete the task.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 629
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level28-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "shortcut_navigate_through_colored_doors",
+      "question": "BabyAI-level28-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: navigate_through_colored_doors\nNavigate through a series of colored closed doors by checking valid actions, toggling each door, and moving forward to reach the target object (e.g., a key).",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 303
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level11-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1779213217.507095_ea6bac85-8a07-4fad-8e1b-b20d7a40ae27",
+      "question": "BabyAI-level11-seed0",
+      "scienceworld_context": {
+        "task_description": "go to the green box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level24-seed0\nVariation: 0\nTask description: open the purple door\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: BabyAI-level24-seed0 Variation: 0 Task description: open the purple door   Step 1 (step): {\"step\": 0, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 4 (step): {\"step\": 3, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 5 (step): {\"step\": 4, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 6 (step): {\"step\": 5, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 7 (step): {\"step\": 6, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 8 (step): {\"step\": 7, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 9 (step): {\"step\": 8, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 10 (step): {\"step\": 9, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 11 (step): {\"step\": 10, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 12 (step): {\"step\":\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.9953125,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9953125
+        },
+        {
+          "name": "completion_tokens",
+          "value": 8
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 9,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 1,
+      "selected_memory_id": "c7344512-238b-4561-92f3-bea83bd92a91",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Cautionary Principle (Similarity: 0.1780, Quality Score: 0.5000) ---\n\n**[Principle]**\nAvoid entering a loop of repetitive status reporting when a target object is not immediately visible; instead, explore the environment to uncover hidden areas or objects.\n\n\n**[Structure/Pattern]**\n\n- agent fails_to_locate target object\n\n- agent enters repetitive reporting loop\n\n- agent ignores environment exploration\n\n- task results_in failure\n\n\n**[Cautionary Examples]**\n\nExample 1:\nFacing a task execution failure in BabyAI-level12-seed0, the agent encountered a critical discrepancy where the objective \"open the green door\" could not be fulfilled due to the object's absence from the environment. Repeated execution of the \"check valid actions\" command confirmed that only red and yellow closed doors were present. After verifying the environment state, the agent pivoted to an exploratory navigation strategy, utilizing \"toggle\" and \"go through\" actions to traverse the available red, yellow, grey, and blue doors. Despite successfully interacting with various objects, including the \"red key 1\" and \"blue ball 1,\" the agent remained unable to complete the primary objective, ultimately concluding that the target green door was not present in the generated level.\n\n--- End of Retrieved Memory ---",
+      "reward": 0.9889795918367347,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.9889795918367347
+        },
+        {
+          "name": "completion_tokens",
+          "value": 39
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level21-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "tip_1",
+      "question": "BabyAI-level21-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Leverage high-level semantic commands like \"go to\" to bypass complex pathfinding steps when the target is visible.",
+      "reward": 0.95625,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.95625
+        },
+        {
+          "name": "completion_tokens",
+          "value": 30
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "BabyAI-level33-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 2,
+      "selected_memory_id": "shortcut_navigate_through_colored_doors",
+      "question": "pick up the ball",
+      "scienceworld_context": {
+        "task_description": "pick up the ball",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: navigate_through_colored_doors\nNavigate through a series of colored closed doors by checking valid actions, toggling each door, and moving forward to reach the target object (e.g., a key).",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 9528
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level31-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "tip_16",
+      "question": "BabyAI-level31-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Avoid self-diagnosis loops: if an error persists, stop and reassess the environment state instead of continuing to comment.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1230
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level1-seed0",
+      "task_idx": 2,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 3,
+      "selected_memory_id": "33a2908d-9faf-4d83-b80a-594e409c7592",
+      "question": "BabyAI-level1-seed0",
+      "scienceworld_context": {
+        "task_description": "",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: BabyAI-level10-seed0\nVariation: 0\nTask description: go to a grey door\n\nWorkflow: 1. Identify the target object specified in the task description (e.g., a specific colored door). 2. Execute a navigation action to move the agent directly to the coordinates or spatial location of the identified target object. 3. Terminate the task upon successful arrival at the target.",
+      "reward": 0.5,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.5
+        },
+        {
+          "name": "completion_tokens",
+          "value": 256
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "BabyAI-level7-seed0",
+      "task_idx": 6,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1778728304.986704_30dd7395-538f-467e-a80a-b63d26707cd5",
+      "question": "go to the yellow box",
+      "scienceworld_context": {
+        "task_description": "go to the yellow box",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level12-seed0\nVariation: 0\nTask description: open the green door\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: BabyAI-level12-seed0 Variation: 0 Task description: open the green door   Step 1 (step): {\"step\": 0, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 3 (step): {\"step\": 2, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 4 (step): {\"step\": 3, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 5 (step): {\"step\": 4, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 6 (step): {\"step\": 5, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 7 (step): {\"step\": 6, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 8 (step): {\"step\": 7, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 9 (step): {\"step\": 8, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 10 (step): {\"step\": 9, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 11 (step): {\"step\": 10, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.5, \"reward\": 0.5} Step 12 (step\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 18501
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "BabyAI-level20-seed0",
+      "task_idx": 0,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1778732387.648734_ed1b7940-7915-474d-9d18-93a26dba909a",
+      "question": "BabyAI-level20-seed0",
+      "scienceworld_context": {
+        "task_description": "pick up the green key",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: BabyAI-level24-seed0\nVariation: 0\nTask description: open the purple door\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: BabyAI-level24-seed0 Variation: 0 Task description: open the purple door   Step 1 (step): {\"step\": 0, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 4 (step): {\"step\": 3, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 5 (step): {\"step\": 4, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 6 (step): {\"step\": 5, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 7 (step): {\"step\": 6, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 8 (step): {\"step\": 7, \"action\": \"move forward\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 9 (step): {\"step\": 8, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 10 (step): {\"step\": 9, \"action\": \"turn right\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 11 (step): {\"step\": 10, \"action\": \"turn left\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 12 (step): {\"step\":\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.8714285714285714,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.8714285714285714
+        },
+        {
+          "name": "completion_tokens",
+          "value": 16
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    }
+  ],
+  "source_files": [
+    "/data3/caiyishuo/gxy/code/ScienceWorld/point_pair_wise_data_second_model_filter/babyai/second_model_results_merged/point_wise_babyai_label_consistent_merged_320.json",
+    "/data3/caiyishuo/gxy/code/ScienceWorld/point_pair_wise_data_claude_ds/babyai/original_complete/point_wise_babyai_270.json",
+    "/data3/caiyishuo/gxy/code/ScienceWorld/point_pair_wise_data/babyai/babyai_topk3_n15+10/point_wise_babyai_60.json"
+  ],
+  "fill_sampling": {
+    "seed": 42,
+    "labels": [
+      "useful",
+      "neutral",
+      "harmful"
+    ],
+    "requested_target_per_label": 30,
+    "actual_target_per_label": 27,
+    "fallback_rule": "if requested target not feasible, use min available count across labels",
+    "label_key": "overall_label",
+    "available_counts": {
+      "useful": 27,
+      "neutral": 536,
+      "harmful": 87
+    }
+  }
+}

@@ -1,0 +1,1476 @@
+{
+  "dataset": "alfworld",
+  "source_file": "/data3/caiyishuo/gxy/code/ScienceWorld/point_pair_wise_data_second_model_filter/alfworld/second_model_results_merged/point_wise_alfworld_label_consistent_merged_145.json",
+  "count": 45,
+  "pair_mode": "changed_groups_full",
+  "min_reward_gap": 30.0,
+  "shuffle_pair_order": true,
+  "shuffle_seed": 42,
+  "reward_gap_stats": null,
+  "point_balance": {
+    "enabled": true,
+    "seed": 42,
+    "labels": [
+      "useful",
+      "neutral",
+      "harmful"
+    ],
+    "original_label_counts": {
+      "useful": 15,
+      "neutral": 85,
+      "harmful": 45
+    },
+    "target_count_per_label": 15,
+    "balanced_label_counts": {
+      "useful": 15,
+      "neutral": 15,
+      "harmful": 15
+    }
+  },
+  "records": [
+    {
+      "task_name": "pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352",
+      "task_idx": 37,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 2,
+      "selected_memory_id": "akb_1778566654.645161_0fa1c96d-5a15-43ad-95da-d72e08f49b10",
+      "question": "pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352",
+      "scienceworld_context": {
+        "task_description": "put some vase on safe.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: pick_and_place_simple-Watch-None-Safe-219/trial_T20190907_074556_124850\nVariation: 0\nTask description: put some watch on safe.',)\n\nPlanning hints:\n- 1. Begin by examining the environment: use 'inventory' to check initial state, then systematically explore containers (cabinets, drawers) to locate the target object (watch). 2. Prioritize exploration of nearby containers by moving to each and opening them, rather than random search. 3. Once the object is found, plan the placement: identify the target receptacle (safe) and ensure it is open before placing the object. 4. Use a two-step verification: attempt placement, and if no reward, open the receptacle and retry. 5. Decompose the task into 'find object' and 'place object' subgoals, each with clear success criteria (object in inventory, object placed in/on target).\n- 1. Start with an inventory action to know current holdings (likely empty). 2. Move to and examine a prominent container (e.g., a cabinet) to see its contents from a distance. 3. If not the target, open the container and visually inspect (though not shown, opening reveals contents). 4. Continue moving to successive containers (cabinets, drawers) and open each until the watch is seen inside a drawer. 5. Use 'take' to pick up the watch. 6. Navigate to the safe (target receptacle). 7. Attempt 'put' action directly; if reward does not increase (score still 0), assume the safe is closed, so open it, then repeat the 'put' action. 8. The final successful 'put' yields a reward of 1.0, confirming task completion.\n\nExperience hints:\n- 1. The environment contains multiple containers (cabinets, drawers) in a scene, and the target object may be inside any of them; a systematic approach of moving to each and opening is effective. 2. An initial 'inventory' check is useful to confirm no object is already held. 3. Opening a container does not automatically reveal its contents in the action log, but subsequent 'take' actions indicate the object was visible. 4. The safe may initially be closed; placing an object on a closed container fails (score 0), but opening the container first enables successful placement. 5. The reward signal is immediate and binary (0 or 1), so one can verify success after each action. 6. The agent did not need to close any container after taking the watch, as the task only required placement.\n- 1. Always start with an inventory check to understand initial state. 2. When the target object's location is unknown, systematically iterate over all visible containers (cabinets, drawers, safes) by moving to each and opening them. 3. After finding the object, take it and then navigate to the placement target. 4. Before placing an object into/onto a container, ensure the container is open; if the first placement attempt yields no reward, open the container and retry. 5. Use the reward signal as immediate feedback to confirm each subgoal (finding object, placing object). 6. Prefer a linear, step-by-step approach: move, open, take, move, open (if needed), put. 7. If multiple attempts on the same container fail, consider that the object might not be there; do not dwell on one location.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 9039
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+      "task_idx": 65,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 2,
+      "selected_memory_id": "04dafe76-5aaf-4ed1-b768-5855cfd10382",
+      "question": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+      "scienceworld_context": {
+        "task_description": "clean some soapbar and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n### Object-State Lifecycle Management\n\nWhen a task requires processing an object (e.g., cleaning) before placement, follow the **Lifecycle Synchronization** protocol to prevent state-drift.\n\n**1. The Lifecycle Protocol:**\n*   **State-Anchoring:** Before moving to a receptacle, verify the object’s current state (e.g., dirty vs. clean).\n*   **Intermediate Processing:** If the object requires a state change (e.g., sink), perform the action, then re-examine the object to confirm the state transition.\n*   **Navigation Efficiency:** Minimize detours. If the object is held, prioritize the shortest path to the final receptacle.\n*   **Verification Loop:** If placement fails, re-examine the object. If the state is correct but placement fails, re-orient the agent’s position relative to the receptacle.\n\n**2. Pitfalls to Avoid:**\n*   **State Amnesia:** Forgetting the object's state after a navigational detour.\n*   **Redundant Examination:** Excessive inspection without changing the object's state or location.\n\n**Micro-Template:**\n*   \"If [Object State Incorrect] -> [Process at Station] -> [Examine Object] -> [Verify State] -> [Navigate to Target].\"\n\n**Heuristic:**\n*   \"A successful placement is contingent on the object’s state being verified immediately prior to the final interaction.\"\n</cheatsheet>",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 675
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "task_idx": 80,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 1,
+      "selected_memory_id": "akb_1778568030.13701_225489fb-8c02-4bff-b7e5-5faf213ca164",
+      "question": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "scienceworld_context": {
+        "task_description": "cool some mug and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061158_110530\nVariation: 0\nTask description: put a clean bowl in cabinet.',)\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061158_110530 Variation: 0 Task description: put a clean bowl in cabinet.',)   Step 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"examine countertop_bar__plus_00_dot_93_bar__plus_00_dot_95_bar__minus_00_dot_21\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"examine countertop_bar__minus_01_dot_24_bar__plus_00_dot_97_bar__minus_00_dot_64\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 4 (step): {\"step\": 3, \"action\": \"examine countertop_bar__plus_00_dot_93_bar__plus_00_dot_95_bar__minus_02_dot_05\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 5 (step): {\"step\": 4, \"action\": \"go to fridge_bar__plus_00_dot_97_bar__plus_00_dot_00_bar__plus_01_dot_25\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 6 (step): {\"step\": 5, \"action\": \"open fridge_bar__plus_00_dot_97_bar__plus_00_dot_00_bar__plus_01_dot_25\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 7 (step): {\"step\": 6, \"action\": \"close fridge_bar__plus_00_dot_97_bar__plus_00_dot_00_bar__plus_01_dot_25\", \"reasoning\": \"\",\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1555
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061130_844814",
+      "task_idx": 42,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1776271610.831644_d6afed0e-246e-49ab-9b7e-d1c2f1e99a01",
+      "question": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061130_844814",
+      "scienceworld_context": {
+        "task_description": "clean some bowl and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022436_073995\nVariation: 0\nTask description: clean some cloth and put it in cabinet.\n\nPlanning hints:\n- 1. Decomposition: Break the task into three distinct phases: Acquisition (locate and retrieve), Processing (clean at the designated station), and Finalization (navigate to and deposit in the target receptacle). 2. State Verification: Before initiating a state-change action (like cleaning), ensure the agent is at the correct spatial coordinate. 3. Contingency Planning: If an action fails to yield an immediate state change, re-verify the object's location using 'inventory' or 'examine' before re-attempting the primary task action.\n- The agent employed a 'verify-then-act' strategy, utilizing the 'inventory' command when the object's status was ambiguous. Key decision points involved recognizing when to loop back to the sink (re-cleaning) if the initial attempt did not register as complete. The strategy prioritizes spatial navigation as a prerequisite for interaction, ensuring the agent is always within the interaction radius of the target receptacle or tool before attempting a 'put' or 'clean' command.\n\nExperience hints:\n- The trajectory demonstrates that redundant 'examine' or 'go to' steps, while seemingly inefficient, serve as a robust error-correction mechanism when the environment state is uncertain. A critical lesson is that 'clean' actions may require multiple attempts or precise positioning; therefore, maintaining the object in the inventory while navigating between the sink and the cabinet is essential. Avoiding dropping the object prematurely prevents the need for re-locating the item, which is a common failure point in complex manipulation tasks.\n- 1. Inventory Persistence: Always maintain possession of the target object throughout the cleaning process to minimize search time. 2. Spatial Anchoring: Before performing a high-level interaction (put/clean), confirm the agent's location relative to the target object and the target receptacle. 3. Verification Loop: If a task step fails to produce the expected reward, use 'inventory' or 'examine' to refresh the agent's internal state model before re-executing the failed step. 4. Goal-Oriented Navigation: Treat every 'go to' action as a prerequisite for a specific interaction, ensuring the agent is positioned to minimize the distance to the next required tool or receptacle.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 746
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "task_idx": 129,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 3,
+      "selected_memory_id": "92cfc0b1-4966-4b9d-a6f4-3665d6a169a2",
+      "question": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "scienceworld_context": {
+        "task_description": "find two soapbar and put them in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Failure Insight: Stop re-navigating to locations that have already been searched or are irrelevant to the current task.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 2985
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "task_idx": 129,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "shortcut_pick_and_place_object",
+      "question": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "scienceworld_context": {
+        "task_description": "find two soapbar and put them in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: pick_and_place_object\nLocates an object, picks it up, navigates to a target receptacle, and places the object there.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1734
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "d404a54c-c9fa-4730-88a0-a8500b9fda3d",
+      "question": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "scienceworld_context": {
+        "task_description": "examine the mug with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296\nVariation: 0\nTask description: examine the cd with the desklamp.',)\n':\n1. Start by checking your inventory to confirm what objects you already have.  \n2. Navigate to the location of the object to be examined (e.g., the cd) and pick it up.  \n3. Move to or near the light source (e.g., the desklamp) and toggle it on if it is not already lit.  \n4. After activating the light, check the list of valid actions to see what interactions are now available.  \n5. Use the light source (e.g., “use desklamp”) to examine the object, completing the task.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 295
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+      "task_idx": 107,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 2,
+      "selected_memory_id": "a34e7600-bd16-485a-9a73-2d65f1e59388",
+      "question": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+      "scienceworld_context": {
+        "task_description": "heat some mug and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n**“Look at X under Y” Task**\n1. **Parse action literally**: must use `examine [X] under [Y]`.\n2. **Navigate** to light source Y first. Ensure Y is **on** (toggle if off).\n3. **Verify X is under Y**: Check coordinates – X must be directly below Y’s position (use location info). If not, take X to that spot.\n4. **Execute** `examine X under Y` only after both conditions (light on, X under light) are satisfied.\n5. **After action**: If score doesn’t increase, re-check light status and X’s position relative to Y.\n\n**Pitfalls**:\n- Using `examine X` or `examine Y` alone – must include “under”.\n- Assuming proximity equals “under” – verify exact relative coordinates.\n- Repeating irrelevant actions (wandering, inventory) – stay focused on the two prerequisites.\n\n**Key heuristic**: The environment only rewards the exact verb phrase when both spatial and power conditions hold.\n</cheatsheet>",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 5072
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "task_idx": 16,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 1,
+      "selected_memory_id": "1cbe3f37-c08d-4abc-b601-f725ada009e9",
+      "question": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "scienceworld_context": {
+        "task_description": "examine the pencil with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.4256, Quality Score: 0.5000) ---\n\n**[Principle]**\nWhen the task requires examining an object under a light source, the correct action is to 'use' the light source while holding the object, rather than relying on 'examine' or 'toggle' commands alone.\n\n\n**[Structure/Pattern]**\n\n- object examination requires light source\n\n- light source activation needs use action\n\n- toggle action is not sufficient for illumination\n\n- examine action fails without active light source\n\n\n**[Successful Examples]**\n\nExample 1:\n[(Compaction failed: Empty LLM response)]\n\n--- End of Retrieved Memory ---",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 244
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061130_844814",
+      "task_idx": 42,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 1,
+      "selected_memory_id": "78b8299a-968b-4776-a482-4d55ee08187d",
+      "question": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061130_844814",
+      "scienceworld_context": {
+        "task_description": "clean some bowl and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.4133, Quality Score: 0.5000) ---\n\n**[Principle]**\nTo successfully complete a pick-and-place task, prioritize identifying the object's location, securing the item, and then navigating to the target destination for final placement.\n\n\n**[Structure/Pattern]**\n\n- agent locates object\n\n- agent picks up object\n\n- agent navigates to target destination\n\n- agent places object\n\n\n**[Successful Examples]**\n\nExample 1:\nFacing a pick-and-place task for `pencil_bar__minus_01_dot_57_bar__plus_00_dot_88_bar__plus_00_dot_83`, the agent successfully navigated to `desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67` to acquire the target object. After securing the pencil, the agent executed a navigation command to `shelf_bar__minus_01_dot_29_bar__plus_00_dot_87_bar__plus_00_dot_41`. The operation concluded by invoking the `put` action to place the pencil onto the specified shelf. This sequence achieved a final reward score of 1.0, confirming the successful completion of the task.\n\n--- End of Retrieved Memory ---",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 742
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "task_idx": 16,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 3,
+      "selected_memory_id": "3ea1329c-3506-4b5d-9de5-e0874f42350a",
+      "question": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "scienceworld_context": {
+        "task_description": "examine the pencil with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n### Object-Interaction Persistence Strategy\n\nWhen a task requires observing an object under specific lighting (e.g., \"look at\" under a lamp), prioritize **Environmental Conditioning** over blind repetition.\n\n**1. The Conditioning Protocol:**\n*   **Proximity Anchoring:** Secure the target object and move it into the immediate influence zone of the light source.\n*   **State-Action Coupling:** Ensure the light source is toggled \"ON\" before initiating the observation action.\n*   **Persistence Loop:** If the task remains incomplete, do not simply repeat the observation. Instead, toggle the light source off and on again to refresh the environmental state, then re-observe.\n\n**2. Pitfalls to Avoid:**\n*   **The \"Blind Loop\" Trap:** Avoid repeating the same action (e.g., \"examine\") indefinitely if the state (light) has not changed.\n*   **Spatial Drift:** Do not move the object away from the light source until the task registers as complete.\n\n**Micro-Template:**\n*   \"If [Observation Fails] -> [Toggle Light State] -> [Re-position Object] -> [Execute Observation].\"\n\n**Heuristic:**\n*   \"Success in state-dependent tasks requires the object to be both physically present and environmentally illuminated.\"\n</cheatsheet>",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 2066
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "task_idx": 129,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 1,
+      "selected_memory_id": "8512a529-b84e-40d8-baab-ad53db7fb082",
+      "question": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "scienceworld_context": {
+        "task_description": "find two soapbar and put them in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Success Insight: Use the exact action verb from the task description (e.g., \"look at\") rather than generic \"examine\" or \"inventory\" actions.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 520
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "task_idx": 80,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "shortcut_clean_and_place_in_receptacle",
+      "question": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "scienceworld_context": {
+        "task_description": "cool some mug and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: clean_and_place_in_receptacle\nPick up a specified object from its location, clean it at a sink, then place it into a target receptacle (e.g., cabinet).",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1127
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+      "task_idx": 65,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1778568709.765442_51286ff9-680c-47b0-b4f7-9b20b26800b2",
+      "question": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+      "scienceworld_context": {
+        "task_description": "clean some soapbar and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061158_110530\nVariation: 0\nTask description: put a clean bowl in cabinet.',)\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061158_110530 Variation: 0 Task description: put a clean bowl in cabinet.',)   Step 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"examine countertop_bar__plus_00_dot_93_bar__plus_00_dot_95_bar__minus_00_dot_21\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"examine countertop_bar__minus_01_dot_24_bar__plus_00_dot_97_bar__minus_00_dot_64\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 4 (step): {\"step\": 3, \"action\": \"examine countertop_bar__plus_00_dot_93_bar__plus_00_dot_95_bar__minus_02_dot_05\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 5 (step): {\"step\": 4, \"action\": \"go to fridge_bar__plus_00_dot_97_bar__plus_00_dot_00_bar__plus_01_dot_25\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 6 (step): {\"step\": 5, \"action\": \"open fridge_bar__plus_00_dot_97_bar__plus_00_dot_00_bar__plus_01_dot_25\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 7 (step): {\"step\": 6, \"action\": \"close fridge_bar__plus_00_dot_97_bar__plus_00_dot_00_bar__plus_01_dot_25\", \"reasoning\": \"\",\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1820
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "task_idx": 3,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "shortcut_heat_and_place_in_receptacle",
+      "question": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "scienceworld_context": {
+        "task_description": "examine the book with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: heat_and_place_in_receptacle\nHeat a target object using a microwave or other heating appliance, then place it into a target receptacle (e.g., fridge).",
+      "reward": 0.25,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.25
+        },
+        {
+          "name": "completion_tokens",
+          "value": 3493
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004351_281384",
+      "task_idx": 34,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "tip_24",
+      "question": "pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004351_281384",
+      "scienceworld_context": {
+        "task_description": "put a soapbottle in toilet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Break down multi-step tasks into a logical sequence: locate, acquire, process (clean/heat), and store.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 298
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220656_510400",
+      "task_idx": 17,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "d404a54c-c9fa-4730-88a0-a8500b9fda3d",
+      "question": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220656_510400",
+      "scienceworld_context": {
+        "task_description": "examine the pencil with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296\nVariation: 0\nTask description: examine the cd with the desklamp.',)\n':\n1. Start by checking your inventory to confirm what objects you already have.  \n2. Navigate to the location of the object to be examined (e.g., the cd) and pick it up.  \n3. Move to or near the light source (e.g., the desklamp) and toggle it on if it is not already lit.  \n4. After activating the light, check the list of valid actions to see what interactions are now available.  \n5. Use the light source (e.g., “use desklamp”) to examine the object, completing the task.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 573
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "task_idx": 80,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "tip_25",
+      "question": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "scienceworld_context": {
+        "task_description": "cool some mug and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Follow the logical order of sub-tasks: retrieve, clean, then place.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1206
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "task_idx": 129,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 3,
+      "selected_memory_id": "32fdfd09-384f-440c-aa91-4115de52827a",
+      "question": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "scienceworld_context": {
+        "task_description": "find two soapbar and put them in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022436_073995\nVariation: 0\nTask description: clean some cloth and put it in cabinet.\n\nWorkflow: 1. Navigate to the storage location (e.g., cabinet) containing the target object (e.g., cloth). 2. Open the storage unit and retrieve the object. 3. Navigate to a cleaning station (e.g., sink basin). 4. Perform the cleaning action on the object using the cleaning station. 5. Navigate to the final destination storage unit. 6. Place the cleaned object into the target storage unit.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 2315
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 1,
+      "selected_memory_id": "1cbe3f37-c08d-4abc-b601-f725ada009e9",
+      "question": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "scienceworld_context": {
+        "task_description": "examine the mug with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.4109, Quality Score: 0.5000) ---\n\n**[Principle]**\nWhen the task requires examining an object under a light source, the correct action is to 'use' the light source while holding the object, rather than relying on 'examine' or 'toggle' commands alone.\n\n\n**[Structure/Pattern]**\n\n- object examination requires light source\n\n- light source activation needs use action\n\n- toggle action is not sufficient for illumination\n\n- examine action fails without active light source\n\n\n**[Successful Examples]**\n\nExample 1:\n[(Compaction failed: Empty LLM response)]\n\n--- End of Retrieved Memory ---",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 202
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "task_idx": 3,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1778565839.460979_8b902e14-87c2-4eb4-8804-3034073ae9bf",
+      "question": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "scienceworld_context": {
+        "task_description": "examine the book with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646\nVariation: 0\nTask description: examine the mug with the desklamp.',)\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646 Variation: 0 Task description: examine the mug with the desklamp.',)   Step 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"examine desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 4 (step): {\"step\": 3, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 5 (step): {\"step\": 4, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 6 (step): {\"step\": 5, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 7 (step): {\"step\": 6, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 0.25,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.25
+        },
+        {
+          "name": "completion_tokens",
+          "value": 10377
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "task_idx": 86,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "shortcut_clean_and_place_in_receptacle",
+      "question": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "scienceworld_context": {
+        "task_description": "put a cool pan in countertop.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: clean_and_place_in_receptacle\nPick up a specified object from its location, clean it at a sink, then place it into a target receptacle (e.g., cabinet).",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1182
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "e465d96f-1c00-41ce-bd51-81538aec9874",
+      "question": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "scienceworld_context": {
+        "task_description": "examine the mug with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296\nVariation: 0\nTask description: examine the cd with the desklamp.',)\n\nWorkflow: Task: Task: look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296\nVariation: 0\nTask description: examine the cd with the desklamp.',)\n\n\nStep 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 2 (step): {\"step\": 1, \"action\": \"go to desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 3 (step): {\"step\": 2, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 4 (step): {\"step\": 3, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 5 (step): {\"step\": 4, \"action\": \"take cd_bar__minus_01_dot_92_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 6 (step): {\"step\": 5, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 7 (step): {\"step\": 6, \"action\": \"examine cd_bar__minus_01_dot_92_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 8 (step): {\"step\": 7, \"action\": \"examine cd_bar__minus_01_dot_92_bar__plus_00_dot_88_bar__plus_00_dot_58 using desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 9 (step): {\"step\": 8, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 10 (step): {\"step\": 9, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 11 (step): {\"step\": 10, \"action\": \"use desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 1.0, \"reward\": 1.0}\n\nFinal Result: 1.0",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 435
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+      "task_idx": 107,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "60c68e71-568d-478e-acf2-8812f5d1a9da",
+      "question": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+      "scienceworld_context": {
+        "task_description": "heat some mug and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182435_622538\nVariation: 0\nTask description: heat some apple and put it in fridge.',)\n':\n1. **Explore the environment** to locate the target object (apple) by systematically checking containers (cabinets, drawers, garbage can) where it might be stored.  \n2. **Take the object** from its discovered location (e.g., garbage can) to acquire it in the robot’s inventory.  \n3. **Navigate to the heating appliance** (microwave) and open it to prepare for the heating action.  \n4. **Heat the object** using the appliance (microwave) to satisfy the “heat” requirement.  \n5. **Move to the target receptacle** (fridge) and ensure it is open before attempting to place the object.  \n6. **Place the heated object** into the receptacle (fridge) to complete the task (verify placement succeeds by re-attempting if needed).",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 3557
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "task_idx": 80,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 1,
+      "selected_memory_id": "de9b99c3-7b0e-4f42-92ff-b3450f8f84c9",
+      "question": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "scienceworld_context": {
+        "task_description": "cool some mug and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n### Goal-Oriented Navigation & State Persistence\n\nWhen a task requires multi-stage processing (e.g., cooling/heating then storing), avoid \"Goal Drift\" by anchoring your sequence to the object, not the location.\n\n**1. The Sequential Protocol:**\n*   **Object-Centric Tracking:** If the object is in hand, prioritize the next transformation step (e.g., cooling) over navigation.\n*   **State-Verification Check:** Before moving to a new receptacle, verify the object's state (e.g., \"is it cool?\") to prevent redundant cycles.\n*   **Terminal Anchor:** Once the state is achieved, move directly to the final receptacle. Do not re-examine or re-process the object.\n\n**2. Pitfalls to Avoid:**\n*   **The \"Revisit\" Loop:** Avoid re-checking containers or appliances once the object has been successfully processed.\n*   **Action Redundancy:** Do not repeat \"open/close\" or \"examine\" cycles unless the object state has demonstrably changed.\n\n**Micro-Template:**\n*   \"If [Object Processed] -> [Identify Final Receptacle] -> [Navigate Directly] -> [Place Object] -> [Terminate].\"\n\n**Heuristic:**\n*   \"Movement is only valid if it bridges the gap between the current state and the next required transformation.\"\n</cheatsheet>",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 591
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "pick_and_place_simple-Mug-None-Desk-308/trial_T20190909_210238_431966",
+      "task_idx": 20,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 1,
+      "selected_memory_id": "akb_1778567106.152909_a690fd1c-b14d-4d80-a22c-c34c80be015c",
+      "question": "pick_and_place_simple-Mug-None-Desk-308/trial_T20190909_210238_431966",
+      "scienceworld_context": {
+        "task_description": "put a mug in desk.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646\nVariation: 0\nTask description: examine the mug with the desklamp.',)\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646 Variation: 0 Task description: examine the mug with the desklamp.',)   Step 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"examine desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 4 (step): {\"step\": 3, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 5 (step): {\"step\": 4, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 6 (step): {\"step\": 5, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25} Step 7 (step): {\"step\": 6, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1297
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "task_idx": 16,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 2,
+      "selected_memory_id": "1de6a809-02ce-452a-a4c1-64af2ce11724",
+      "question": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "scienceworld_context": {
+        "task_description": "examine the pencil with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n**“Look at X under Y” Task**\n1. **Parse action literally**: must use `examine [X] under [Y]`.\n2. **Navigate** to light source Y first. Ensure Y is **on** (toggle if off).\n3. **Verify X is under Y**: Check coordinates – X must be directly below Y’s position (use location info). If not, take X to that spot.\n4. **Execute** `examine X under Y` only after both conditions (light on, X under light) are satisfied.\n5. **After action**: If score doesn’t increase, re-check light status and X’s position relative to Y.\n\n**Pitfalls**:\n- Using `examine X` or `examine Y` alone – must include “under”.\n- Assuming proximity equals “under” – verify exact relative coordinates.\n- Repeating irrelevant actions (wandering, inventory) – stay focused on the two prerequisites.\n\n**Key heuristic**: The environment only rewards the exact verb phrase when both spatial and power conditions hold.\n</cheatsheet>",
+      "reward": 0.25,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.25
+        },
+        {
+          "name": "completion_tokens",
+          "value": 3346
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "task_idx": 3,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "5500472b-999d-41ef-9569-b457c860eed7",
+      "question": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "scienceworld_context": {
+        "task_description": "examine the book with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: look_at_obj_in_light-Bowl-None-DeskLamp-308/trial_T20190907_133919_856963\nVariation: 0\nTask description: look at bowl under the desklamp.\n\nWorkflow: To look at a target object under a light source, follow these steps: 1. Navigate to the location containing the light source and the target object. 2. Activate the light source to ensure the area is properly illuminated. 3. Examine the surface or container where the target object is expected to be located. 4. If the object is not immediately visible, continue to toggle the light source and examine the area, or explore adjacent storage (such as drawers) to locate the object. 5. Once located, perform an examination action on the target object to complete the task.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 3501
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "task_idx": 86,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 3,
+      "selected_memory_id": "akb_1778568621.549003_b47dd1b5-13ae-43cd-935a-44200008473a",
+      "question": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "scienceworld_context": {
+        "task_description": "put a cool pan in countertop.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221016_460197\nVariation: 0\nTask description: put two peppershaker in drawer.',)\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221016_460197 Variation: 0 Task description: put two peppershaker in drawer.',)   Step 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"examine countertop_bar__plus_00_dot_93_bar__plus_00_dot_95_bar__minus_00_dot_21\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"examine countertop_bar__minus_01_dot_24_bar__plus_00_dot_97_bar__minus_00_dot_64\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 4 (step): {\"step\": 3, \"action\": \"examine countertop_bar__plus_00_dot_93_bar__plus_00_dot_95_bar__minus_02_dot_05\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 5 (step): {\"step\": 4, \"action\": \"go to cabinet_bar__plus_00_dot_65_bar__plus_00_dot_48_bar__minus_01_dot_72\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 6 (step): {\"step\": 5, \"action\": \"open cabinet_bar__plus_00_dot_65_bar__plus_00_dot_48_bar__minus_01_dot_72\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 7 (step): {\"step\": 6, \"action\": \"go to cabinet_bar__plus_00_dot_65_bar__plus_00_dot_48_bar__plus_00_dot_24\", \"reasonin\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 713
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "task_idx": 86,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 1,
+      "selected_memory_id": "8512a529-b84e-40d8-baab-ad53db7fb082",
+      "question": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "scienceworld_context": {
+        "task_description": "put a cool pan in countertop.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Success Insight: Use the exact action verb from the task description (e.g., \"look at\") rather than generic \"examine\" or \"inventory\" actions.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 395
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+      "task_idx": 65,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 1,
+      "selected_memory_id": "shortcut_clean_and_place_in_receptacle",
+      "question": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+      "scienceworld_context": {
+        "task_description": "clean some soapbar and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Available Approach: clean_and_place_in_receptacle\nPick up a specified object from its location, clean it at a sink, then place it into a target receptacle (e.g., cabinet).",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 448
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "mobilee",
+      "selected_rank": 3,
+      "selected_memory_id": "tip_24",
+      "question": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "scienceworld_context": {
+        "task_description": "examine the mug with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "MobileE Tip: Break down multi-step tasks into a logical sequence: locate, acquire, process (clean/heat), and store.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1790
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352",
+      "task_idx": 37,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 2,
+      "selected_memory_id": "61d8efd9-b6d4-48f3-b7e4-6e94a857d32b",
+      "question": "pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352",
+      "scienceworld_context": {
+        "task_description": "put some vase on safe.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.1937, Quality Score: 0.5000) ---\n\n**[Principle]**\nTo successfully put a clean bowl in a cabinet, the agent must first locate a bowl (often in a cabinet\n\n\n**[Successful Examples]**\n\nExample 1:\n[(Compaction failed: Empty LLM response)]\n\n--- End of Retrieved Memory ---",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 756
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "task_idx": 14,
+      "variation_idx": 0,
+      "memory_setting": "dynamic_cheatsheet",
+      "selected_rank": 3,
+      "selected_memory_id": "d1480ad6-9f44-45a7-87c7-231ed92ad547",
+      "question": "look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201444_037645",
+      "scienceworld_context": {
+        "task_description": "examine the mug with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "<cheatsheet>\n- **Task**: “examine [X] with [Y]” – exact phrase may vary; test multiple patterns.\n- **Prerequisites**:\n  1. Ensure both objects are in inventory (take if needed).\n  2. Toggle light source Y to **on** (`toggle Y`).\n- **Action sequence** (try in order):\n  - `examine X under Y` – spatial “under” not required; just try.\n  - `examine X` – alone rarely works.\n  - `use Y on X` – often the correct triggers reward.\n  - `use Y` – as last resort after all else fails.\n- **Pitfalls**:\n  - Not having Y turned on.\n  - Assuming “examine X with Y” works – the environment may need “use”.\n  - Repeating irrelevant actions – focus on verb variations.\n- **Key heuristic**: If canonical “examine … under” yields no progress, immediately switch to “use [light] on [obj]”. The lamp may need to be in inventory, not just in room.\n</cheatsheet>",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 737
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "task_idx": 3,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 1,
+      "selected_memory_id": "1cbe3f37-c08d-4abc-b601-f725ada009e9",
+      "question": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "scienceworld_context": {
+        "task_description": "examine the book with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.3884, Quality Score: 0.5000) ---\n\n**[Principle]**\nWhen the task requires examining an object under a light source, the correct action is to 'use' the light source while holding the object, rather than relying on 'examine' or 'toggle' commands alone.\n\n\n**[Structure/Pattern]**\n\n- object examination requires light source\n\n- light source activation needs use action\n\n- toggle action is not sufficient for illumination\n\n- examine action fails without active light source\n\n\n**[Successful Examples]**\n\nExample 1:\n[(Compaction failed: Empty LLM response)]\n\n--- End of Retrieved Memory ---",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 2433
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "task_idx": 3,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "a165d917-062a-4206-acbe-dc928ffacfee",
+      "question": "look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862",
+      "scienceworld_context": {
+        "task_description": "examine the book with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646\nVariation: 0\nTask description: examine the mug with the desklamp.',)\n\nWorkflow: Task: Task: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646\nVariation: 0\nTask description: examine the mug with the desklamp.',)\n\n\nStep 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 2 (step): {\"step\": 1, \"action\": \"go to desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 3 (step): {\"step\": 2, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 4 (step): {\"step\": 3, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 5 (step): {\"step\": 4, \"action\": \"take mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 6 (step): {\"step\": 5, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 7 (step): {\"step\": 6, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 8 (step): {\"step\": 7, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 9 (step): {\"step\": 8, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 10 (step): {\"step\": 9, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 11 (step): {\"step\": 10, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 12 (step): {\"step\": 11, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 13 (step): {\"step\": 12, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 14 (step): {\"step\": 13, \"action\": \"go to desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 15 (step): {\"step\": 14, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 16 (step): {\"step\": 15, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 17 (step): {\"step\": 16, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 18 (step): {\"step\": 17, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 19 (step): {\"step\": 18, \"action\": \"put mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 in/on desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 20 (step): {\"step\": 19, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 21 (step): {\"step\": 20, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 22 (step): {\"step\": 21, \"action\": \"take mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 23 (step): {\"step\": 22, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 24 (step): {\"step\": 23, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 with desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 25 (step): {\"step\": 24, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 26 (step): {\"step\": 25, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 27 (step): {\"step\": 26, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 28 (step): {\"step\": 27, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 29 (step): {\"step\": 28, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 30 (step): {\"step\": 29, \"action\": \"put mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 in/on desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 31 (step): {\"step\": 30, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 with desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 32 (step): {\"step\": 31, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 33 (step): {\"step\": 32, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 34 (step): {\"step\": 33, \"action\": \"take desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 35 (step): {\"step\": 34, \"action\": \"take desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 36 (step): {\"step\": 35, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 37 (step): {\"step\": 36, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 38 (step): {\"step\": 37, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 39 (step): {\"step\": 38, \"action\": \"use desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 40 (step): {\"step\": 39, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 41 (step): {\"step\": 40, \"action\": \"take mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 1.0, \"reward\": 1.0}\n\nFinal Result: 1.0",
+      "reward": 0.25,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.25
+        },
+        {
+          "name": "completion_tokens",
+          "value": 8776
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004351_281384",
+      "task_idx": 34,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 2,
+      "selected_memory_id": "akb_1778567041.088522_a69d4521-003c-46ec-a46c-b6a8cbf43e7c",
+      "question": "pick_and_place_simple-SoapBottle-None-Toilet-424/trial_T20190907_004351_281384",
+      "scienceworld_context": {
+        "task_description": "put a soapbottle in toilet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214926_337906\nVariation: 0\nTask description: clean some soapbar and put it in cabinet.',)\n\nPlanning hints:\n- Use a step-by-step problem decomposition strategy. Identify target variables, constraints, and intermediate checks before finalizing the answer. Observed successful trajectory pattern: Task: Task: pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214926_337906 Variation: 0 Task description: clean some soapbar and put it in cabinet.',)   Step 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 2 (step): {\"step\": 1, \"action\": \"examine countertop_bar__minus_00_dot_26_bar__plus_00_dot_93_bar__plus_02_dot_84\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 3 (step): {\"step\": 2, \"action\": \"go to cabinet_bar__minus_00_dot_49_bar__plus_00_dot_41_bar__plus_02_dot_06\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 4 (step): {\"step\": 3, \"action\": \"open cabinet_bar__minus_00_dot_49_bar__plus_00_dot_41_bar__plus_02_dot_06\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 5 (step): {\"step\": 4, \"action\": \"go to cabinet_bar__minus_00_dot_49_bar__plus_00_dot_41_bar__plus_02_dot_86\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 6 (step): {\"step\": 5, \"action\": \"open cabinet_bar__minus_00_dot_49_bar__plus_00_dot_41_bar__plus_02_dot_86\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0} Step 7 (step): {\"step\": 6, \"action\": \"go to cabinet_bar__minus_00_dot_50_bar__plus_00_dot_38_bar__plus_02_dot_84\", \"reas\n- Start with a simple plan, execute in small verifiable steps, and perform explicit checks at each milestone. When a step is uncertain, branch to a fallback strategy and compare outcomes before committing.\n\nExperience hints:\n- Maintain strict output formatting and verify arithmetic or symbolic transformations before committing. If uncertainty remains, re-derive from definitions and compare with an alternative pathway to reduce reasoning errors.\n- Prefer robust, transferable methods over ta<REDACTED_API_KEY> tricks. Preserve a concise checklist for verification, error prevention, and fallback execution in similar tasks.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 238
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "task_idx": 16,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 2,
+      "selected_memory_id": "a165d917-062a-4206-acbe-dc928ffacfee",
+      "question": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "scienceworld_context": {
+        "task_description": "examine the pencil with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646\nVariation: 0\nTask description: examine the mug with the desklamp.',)\n\nWorkflow: Task: Task: look_at_obj_in_light-Mug-None-DeskLamp-308/trial_T20190908_201421_021646\nVariation: 0\nTask description: examine the mug with the desklamp.',)\n\n\nStep 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 2 (step): {\"step\": 1, \"action\": \"go to desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 3 (step): {\"step\": 2, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 4 (step): {\"step\": 3, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 5 (step): {\"step\": 4, \"action\": \"take mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 6 (step): {\"step\": 5, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 7 (step): {\"step\": 6, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 8 (step): {\"step\": 7, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 9 (step): {\"step\": 8, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 10 (step): {\"step\": 9, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 11 (step): {\"step\": 10, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 12 (step): {\"step\": 11, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 13 (step): {\"step\": 12, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 14 (step): {\"step\": 13, \"action\": \"go to desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 15 (step): {\"step\": 14, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 16 (step): {\"step\": 15, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 17 (step): {\"step\": 16, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 18 (step): {\"step\": 17, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 19 (step): {\"step\": 18, \"action\": \"put mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 in/on desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 20 (step): {\"step\": 19, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 21 (step): {\"step\": 20, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 22 (step): {\"step\": 21, \"action\": \"take mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 23 (step): {\"step\": 22, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 24 (step): {\"step\": 23, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 with desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 25 (step): {\"step\": 24, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 26 (step): {\"step\": 25, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 27 (step): {\"step\": 26, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 28 (step): {\"step\": 27, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 29 (step): {\"step\": 28, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 30 (step): {\"step\": 29, \"action\": \"put mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 in/on desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 31 (step): {\"step\": 30, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 with desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 32 (step): {\"step\": 31, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 33 (step): {\"step\": 32, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 34 (step): {\"step\": 33, \"action\": \"take desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 35 (step): {\"step\": 34, \"action\": \"take desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 36 (step): {\"step\": 35, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 37 (step): {\"step\": 36, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 38 (step): {\"step\": 37, \"action\": \"check valid actions\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 39 (step): {\"step\": 38, \"action\": \"use desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 40 (step): {\"step\": 39, \"action\": \"examine mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 41 (step): {\"step\": 40, \"action\": \"take mug_bar__minus_02_dot_09_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 1.0, \"reward\": 1.0}\n\nFinal Result: 1.0",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 782
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "task_idx": 86,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "c44c8ac0-99fa-4d0a-9ac4-39ac2dcc4bd2",
+      "question": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "scienceworld_context": {
+        "task_description": "put a cool pan in countertop.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: pick_and_place_simple-Watch-None-Safe-219/trial_T20190907_074556_124850\nVariation: 0\nTask description: put some watch on safe.',)\n\nWorkflow: Start by checking inventory. Then navigate to the source location where the object is located. Take the object from that location. Navigate to the target container. If the container is closed, open it. Finally, place the object in/on the container to complete the task.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 560
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "task_idx": 129,
+      "variation_idx": 0,
+      "memory_setting": "evolver",
+      "selected_rank": 3,
+      "selected_memory_id": "5a186467-054d-4dd4-9e86-07d2cbb46ef3",
+      "question": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "scienceworld_context": {
+        "task_description": "find two soapbar and put them in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "--- Retrieved Guiding Principle (Similarity: 0.2499, Quality Score: 0.5000) ---\n\n**[Principle]**\nWhen tasked with collecting multiple items for a container, systematically explore potential storage locations, prepare the destination by opening it, and transport items one by one until the quota is met.\n\n\n**[Structure/Pattern]**\n\n- agent identifies target objects\n\n- agent searches potential storage locations\n\n- agent opens destination container\n\n- agent retrieves target object\n\n- agent transports target object to container\n\n- agent places target object in container\n\n- agent repeats collection process until quota met\n\n\n**[Successful Examples]**\n\nExample 1:\nFacing a search-and-retrieve challenge for the task \"put two cd in safe,\" the agent initiated a systematic scan of the environment, navigating to multiple `drawer` and `desk` locations. After initial unsuccessful probes, the agent successfully identified the first target, `cd_bar__minus_00_dot_40_bar__plus_00_dot_86_bar__minus_01_dot_01`, at `desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35`. The agent proceeded to `open` the `safe_bar__minus_02_dot_18_bar__plus_00_dot_00_bar__plus_02_dot_58` and deposited the first CD. Following this, the agent returned to the desk to retrieve the second target, `cd_bar__minus_00_dot_90_bar__plus_00_dot_86_bar__minus_00_dot_84`. By transporting and placing this second unit into the open safe, the agent successfully completed the objective, achieving a final reward score of 1.0.\n\n--- End of Retrieved Memory ---",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 2152
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781",
+      "task_idx": 92,
+      "variation_idx": 0,
+      "memory_setting": "agent_kb",
+      "selected_rank": 1,
+      "selected_memory_id": "akb_1778565374.318796_75826679-49f8-4e78-be8c-84a6d7507321",
+      "question": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781",
+      "scienceworld_context": {
+        "task_description": "put a cool tomato in microwave.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Similar task:\nTask: pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120554_888709\nVariation: 0\nTask description: clean some egg and put it in microwave.',)\n\nPlanning hints:\n- 1. Decompose the multi-step task into sequential subgoals: locate and retrieve the egg, clean it at a sink, then place it into the microwave. 2. Identify necessary preconditions for each action: the egg must be in inventory before cleaning; the microwave must be open before placement. 3. Prioritize navigation to known object locations (fridge for egg, sink for cleaning, microwave for final placement) based on typical kitchen layouts. 4. Use explicit tool selection: 'take' from fridge, 'clean' using sink basin, 'open' for microwave, and 'put' for placement. 5. Incorporate a verification step after each action: monitor score/reward to detect failures (e.g., first put attempt scored 0, triggering the open action). 6. Plan fallback: if the microwave is closed, open it; if the egg is not in inventory, re-navigate and take again.\n- 1. Start by checking inventory to confirm what is held (optional but recommended). 2. Navigate to the fridge (location coordinates provided), open it, and take the egg. 3. Move to the sink (basin location) and use the clean action on the egg. 4. Proceed to the microwave; before placing the egg, attempt a put action as a quick test. If it fails (score 0), infer that the microwave is closed, then open it, and retry the put action. 5. Execute the put action again; a score of 1.0 confirms success. 6. If the second put also fails, check if the egg is still in inventory or if the microwave is already occupied. 7. Throughout, rely on the numeric score as immediate feedback to adapt the sequence without extensive replanning.\n\nExperience hints:\n- 1. Cleaning an object requires the object to be in hand and a valid sink basin as the cleaning tool; the action is 'clean object using sink' (the trajectory used the full object ID, but a generalized pattern is fine). 2. Placing an object into a closed receptacle (like a microwave) requires an intermediate 'open' action; omitting it leads to a failed put attempt. 3. The same object ID persists across actions (e.g., egg coordinates remain constant) – this simplifies tracking. 4. The reward signal (score) is step-level: 0.0 until the final correct put, indicating that intermediate actions are not rewarded individually but are necessary for success. 5. Navigation actions are based on absolute coordinates appended to object names; these can be reused if the environment does not change. 6. A direct 'put' after moving to the microwave is a valid probe to detect if the receptacle is open, saving an unnecessary open action when the receptacle is already open.\n- 1. For any pick-and-place task involving closed containers, always include an intermediate 'open' action before the final 'place' action, unless you can verify the container is already open (e.g., by checking its state or by a quick probe). 2. When uncertain about the state of an object, perform a low-cost action (like a failed place) to gain information and then correct accordingly. 3. Follow a strict linear order for multi-step tasks: retrieve → clean/process → open receptacle → place. 4. Use the numeric reward at each step as a real-time diagnostic: a sudden zero or no increment signals a missed precondition. 5. Leverage persistent object IDs (coordinates) to avoid re-identification errors during navigation and interaction. 6. Prefer explicit tool names (e.g., 'sinkbasin') over generic terms when multiple similar tools exist, ensuring the correct action target.",
+      "reward": 0.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 0.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 4497
+        }
+      ],
+      "reward_label": "harmful",
+      "completion_tokens_label": "harmful",
+      "overall_label": "harmful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "task_idx": 80,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "60c68e71-568d-478e-acf2-8812f5d1a9da",
+      "question": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "scienceworld_context": {
+        "task_description": "cool some mug and put it in cabinet.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182435_622538\nVariation: 0\nTask description: heat some apple and put it in fridge.',)\n':\n1. **Explore the environment** to locate the target object (apple) by systematically checking containers (cabinets, drawers, garbage can) where it might be stored.  \n2. **Take the object** from its discovered location (e.g., garbage can) to acquire it in the robot’s inventory.  \n3. **Navigate to the heating appliance** (microwave) and open it to prepare for the heating action.  \n4. **Heat the object** using the appliance (microwave) to satisfy the “heat” requirement.  \n5. **Move to the target receptacle** (fridge) and ensure it is open before attempting to place the object.  \n6. **Place the heated object** into the receptacle (fridge) to complete the task (verify placement succeeds by re-attempting if needed).",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 1220
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "task_idx": 16,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 2,
+      "selected_memory_id": "d404a54c-c9fa-4730-88a0-a8500b9fda3d",
+      "question": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "scienceworld_context": {
+        "task_description": "examine the pencil with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296\nVariation: 0\nTask description: examine the cd with the desklamp.',)\n':\n1. Start by checking your inventory to confirm what objects you already have.  \n2. Navigate to the location of the object to be examined (e.g., the cd) and pick it up.  \n3. Move to or near the light source (e.g., the desklamp) and toggle it on if it is not already lit.  \n4. After activating the light, check the list of valid actions to see what interactions are now available.  \n5. Use the light source (e.g., “use desklamp”) to examine the object, completing the task.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 329
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    },
+    {
+      "task_name": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781",
+      "task_idx": 92,
+      "variation_idx": 0,
+      "memory_setting": "expel",
+      "selected_rank": 3,
+      "selected_memory_id": "7b0a419b-a190-40cb-aad6-4aea3ca2ac9a",
+      "question": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781",
+      "scienceworld_context": {
+        "task_description": "put a cool tomato in microwave.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "ExpeL Similar successful case for 'Task: pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190918_154326_823501\nVariation: 0\nTask description: put a peppershaker in drawer.',)\n':\n1. Navigate to relevant storage locations (cabinets, countertops) to locate the target object (peppershaker), opening any closed containers encountered along the way.  \n2. Once the object is found on a countertop, move directly to its precise position.  \n3. Grasp the target object (peppershaker) from its current location.  \n4. Navigate to the target receptacle (drawer) using its known coordinate.  \n5. Open the receptacle (drawer) if it is closed to create an opening for placement.  \n6. Place the held object inside the receptacle, confirming the task completion.",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 799
+        }
+      ],
+      "reward_label": "neutral",
+      "completion_tokens_label": "neutral",
+      "overall_label": "neutral"
+    },
+    {
+      "task_name": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "task_idx": 16,
+      "variation_idx": 0,
+      "memory_setting": "agent_workflow_memory",
+      "selected_rank": 1,
+      "selected_memory_id": "e465d96f-1c00-41ce-bd51-81538aec9874",
+      "question": "look_at_obj_in_light-Pencil-None-DeskLamp-308/trial_T20190908_220604_010430",
+      "scienceworld_context": {
+        "task_description": "examine the pencil with the desklamp.",
+        "current_observation": "",
+        "goal_progress": "",
+        "inventory": "",
+        "valid_actions": "",
+        "source_history_file": ""
+      },
+      "memory": "Query: Task: look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296\nVariation: 0\nTask description: examine the cd with the desklamp.',)\n\nWorkflow: Task: Task: look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296\nVariation: 0\nTask description: examine the cd with the desklamp.',)\n\n\nStep 1 (step): {\"step\": 0, \"action\": \"inventory\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 2 (step): {\"step\": 1, \"action\": \"go to desk_bar__minus_00_dot_57_bar__plus_00_dot_00_bar__minus_01_dot_35\", \"reasoning\": \"\", \"score\": 0.0, \"reward\": 0.0}\nStep 3 (step): {\"step\": 2, \"action\": \"go to desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 4 (step): {\"step\": 3, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 5 (step): {\"step\": 4, \"action\": \"take cd_bar__minus_01_dot_92_bar__plus_00_dot_88_bar__plus_00_dot_58 from desk_bar__minus_01_dot_58_bar__plus_00_dot_02_bar__plus_00_dot_67\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 6 (step): {\"step\": 5, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 7 (step): {\"step\": 6, \"action\": \"examine cd_bar__minus_01_dot_92_bar__plus_00_dot_88_bar__plus_00_dot_58\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 8 (step): {\"step\": 7, \"action\": \"examine cd_bar__minus_01_dot_92_bar__plus_00_dot_88_bar__plus_00_dot_58 using desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 9 (step): {\"step\": 8, \"action\": \"toggle desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 10 (step): {\"step\": 9, \"action\": \"examine desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 0.25, \"reward\": 0.25}\nStep 11 (step): {\"step\": 10, \"action\": \"use desklamp_bar__minus_02_dot_30_bar__plus_00_dot_87_bar__plus_00_dot_75\", \"reasoning\": \"\", \"score\": 1.0, \"reward\": 1.0}\n\nFinal Result: 1.0",
+      "reward": 1.0,
+      "utility": [
+        {
+          "name": "reward",
+          "value": 1.0
+        },
+        {
+          "name": "completion_tokens",
+          "value": 379
+        }
+      ],
+      "reward_label": "useful",
+      "completion_tokens_label": "useful",
+      "overall_label": "useful"
+    }
+  ],
+  "source_files": [
+    "/data3/caiyishuo/gxy/code/ScienceWorld/point_pair_wise_data_claude_ds/alfworld/second_model_results_complete/point_wise_alfworld_label_consistent_106.json",
+    "/data3/caiyishuo/gxy/code/ScienceWorld/point_pair_wise_data_second_model_filter/alfworld/second_model_results/point_wise_alfworld_label_consistent_39.json"
+  ]
+}
